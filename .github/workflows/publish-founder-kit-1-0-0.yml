@@ -7,7 +7,7 @@ permissions:
   contents: write
 jobs:
   publish:
-    if: github.repository == 'ElieW-tech/founder-kit' && github.event.before == 'd5cfd20f27367e2e4378e868dc56531eca50758e'
+    if: github.repository == 'ElieW-tech/founder-kit' && github.event.before == '14bc7a646ce6bff3a656f21b8d99fbec7628d095'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -17,7 +17,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh api -H 'Accept: application/vnd.github.raw+json' 'repos/ElieW-tech/founder-kit/contents/downloads/founder-kit-1.0.0.zip?ref=d5cfd20f27367e2e4378e868dc56531eca50758e' > founder-kit-1.0.0.zip
+          gh api --jq .content 'repos/ElieW-tech/founder-kit/contents/downloads/founder-kit-1.0.0.zip?ref=d5cfd20f27367e2e4378e868dc56531eca50758e' | base64 --decode > founder-kit-1.0.0.zip
           echo 'd05af7d363cdd96fb4736143a5381c9ebfe9427a1eb9e0e6fefdc5becc94e732  founder-kit-1.0.0.zip' | sha256sum --check -
           cat > release.md <<'RELEASE_NOTES'
           [**Download the plugin · Скачать плагин**](https://github.com/ElieW-tech/founder-kit/releases/download/v1.0.0/founder-kit-1.0.0.zip) · [English guide](https://github.com/ElieW-tech/founder-kit/blob/v1.0.0/README.md) · [Инструкция на русском](https://github.com/ElieW-tech/founder-kit/blob/v1.0.0/README.ru.md)
