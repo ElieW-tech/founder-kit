@@ -69,6 +69,10 @@ def calculate(path,price=None):
                     bad.append(i)
     result=estimate(data)
     result.update(source=source,excluded=bad)
+    grid=sorted(set().union(*data))
+    cols=[sorted(col) for col in zip(*data)]
+    result["curves"]=[[p]+[round(100*(len(data)-bisect_left(c,p) if i<2 else bisect_right(c,p))/len(data),6)
+                           for i,c in enumerate(cols)] for p in grid]
     if price is not None:
         if not math.isfinite(price) or price<=0:
             raise ValueError(tr('Invalid price', "Проверьте цену"))

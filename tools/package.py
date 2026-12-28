@@ -2,6 +2,7 @@
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_STORED
 import json
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL_FILES = (
@@ -9,6 +10,8 @@ SKILL_FILES = (
     "references/analysis.md", "references/tools.md", "references/review.en.md",
     "references/tools.en.md", "references/checks.ru.md", "references/checks.en.md",
     "scripts/compile.py", "scripts/language.py", "scripts/panel.py",
+    "scripts/finance.py", "scripts/validation.py", "scripts/numbers.schema.json",
+    "scripts/interview.py", "scripts/management.py", "scripts/mcp_server.py", "scripts/report.py",
     "scripts/unit_economics.py", "scripts/van_westendorp.py",
 )
 INCLUDE = ["plugin.json", "LICENSE"] + ["skills/founder/" + name for name in SKILL_FILES]
@@ -16,7 +19,7 @@ INCLUDE = ["plugin.json", "LICENSE"] + ["skills/founder/" + name for name in SKI
 
 def build():
     version = json.loads((ROOT / "plugin.json").read_text(encoding="utf-8"))["version"]
-    if version != "1.0.0":
+    if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version):
         raise ValueError("Review release filenames and README links before updating the version")
     folder = ROOT / "downloads"
     folder.mkdir(exist_ok=True)

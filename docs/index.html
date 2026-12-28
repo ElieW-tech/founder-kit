@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Founder Kit · Launch calculator</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="presets.js"></script><script defer src="engine.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap"><div class="brand"><b>F</b> Founder Kit <small>2.0</small></div><nav><button id="language" type="button">RU</button><a href="https://github.com/ElieW-tech/founder-kit" target="_blank" rel="noopener">GitHub ↗</a></nav></div></header>
+<main class="wrap">
+<div class="intro"><div><div class="kicker" data-i="lab"></div><h1 data-i="title"></h1><p data-i="subtitle"></p></div><a class="primary" data-i="download" href="https://github.com/ElieW-tech/founder-kit/releases/download/v2.0.0/founder-kit-2.0.0.zip"></a></div>
+<div class="tabs" id="models"></div>
+<div class="layout">
+<section class="box inputs"><div class="row"><h2 data-i="inputs"></h2><button id="reset" data-i="reset"></button></div><div id="form"></div><details id="details"><summary data-i="more"></summary><div id="extra"></div></details><p id="invalid" role="alert"></p><button class="save" id="json" data-i="save"></button></section>
+<div class="right">
+<section class="hero"><div class="kicker" data-i="result"></div><h2 id="verdict" aria-live="polite"></h2><div id="metrics"></div></section>
+<section class="box plot"><div class="row"><h2 data-i="cash"></h2><small id="currency"></small></div><div id="graph"></div><p id="caption"></p></section>
+<section class="box more"><h2 data-i="notes"></h2><p data-i="method"></p><p id="type"></p></section>
+</div></div>
+<section class="box research"><div><div class="kicker">VAN WESTENDORP</div><h2 data-i="survey"></h2><p data-i="help"></p><textarea spellcheck="false" maxlength="60000" id="answers" aria-label="CSV"></textarea><div class="row"><button id="demo" data-i="demo"></button><button id="clear" data-i="clear"></button></div></div><div><p id="counts" aria-live="polite"></p><div id="priceGraph"></div><div id="points"></div><p data-i="caveat"></p></div></section>
+<footer><span data-i="privacy"></span><button id="print" data-i="print"></button></footer>
+</main></body></html>

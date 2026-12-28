@@ -134,7 +134,7 @@ class FounderTests(unittest.TestCase):
         self.assertIn("Consider a limited launch", self.run_cli("compile", self.d, "--check"))
 
     def test_package_matches_source(self):
-        with ZipFile(ROOT / "downloads/founder-kit-1.0.0.zip") as z:
+        with ZipFile(ROOT / "downloads" / ("founder-kit-" + json.loads((ROOT / "plugin.json").read_text(encoding="utf-8"))["version"] + ".zip")) as z:
             self.assertEqual(sorted(z.namelist()), sorted(INCLUDE))
             self.assertIsNone(z.testzip())
             for name in INCLUDE:

@@ -1,0 +1,43 @@
+{
+  "project": "demo-marketplace",
+  "currency": "USD",
+  "unit": "shipment",
+  "price": 65,
+  "fee_pct": 16,
+  "variable": [
+    {
+      "label": "Production",
+      "cost": 18
+    },
+    {
+      "label": "Delivery",
+      "cost": 2
+    }
+  ],
+  "fixed_monthly": [
+    {
+      "label": "Team",
+      "cost": 10000
+    }
+  ],
+  "startup": [
+    {
+      "label": "Tooling",
+      "cost": 5000
+    }
+  ],
+  "days_per_month": 20,
+  "plan_per_day": 40,
+  "capacity_per_day": 60,
+  "opening_inventory": 12600,
+  "budget": 24500,
+  "model": "marketplace",
+  "prepaid_cost_per_unit": 18,
+  "return_pct": 12,
+  "return_cost": 5,
+  "defect_pct": 3,
+  "turnover_tax_pct": 4,
+  "acquiring_pct": 2,
+  "cac": 6,
+  "conversion_pct": 4
+}
