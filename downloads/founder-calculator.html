@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-vWQ/7jvHdfC2aqXl5piqAN69ujwnQr/dQ4dy3P546SQ='; script-src 'sha256-5srYdDabPtR7XLVZi7Q6UdUyGr9uUz1NlFsq7RfJf28='; base-uri 'none'; form-action 'none'">
+<title>Founder Kit · Launch calculator</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f2f5f1;color:#163d36;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}.wrap{max-width:1210px;margin:auto;padding:0 30px}header{background:white;border-bottom:1px solid #dae2dc}header .wrap,.brand,nav,.intro,.row,.tabs,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}header .wrap{height:74px}.brand{font-size:21px;font-weight:720;letter-spacing:-.6px;gap:10px}.brand b{background:#13483e;color:#ccfbaf;border-radius:9px;text-align:center;width:35px;font:italic 700 26px/35px Georgia}.brand small{font-size:12px;letter-spacing:0;color:#46776a;background:#edf6ef;padding:3px 7px;border-radius:6px}a,button{color:#0b6250;text-decoration:none;font:inherit;font-weight:600;cursor:pointer}button{border:0;background:transparent;padding:5px;font-size:14px}button:hover,a:hover{text-decoration:underline}#language{border:1px solid #c2d6cd;border-radius:7px;padding:6px 12px}.intro{margin:42px 0 26px}.primary,.save{display:inline-block;border-radius:12px;padding:13px 20px;background:#145646;color:white;font-size:14px;white-space:nowrap}.kicker{font-size:11px;font-weight:800;letter-spacing:1.65px;color:#31705f}h1,h2,p{margin:0}h1{font-size:clamp(30px,4vw,48px);line-height:1.07;letter-spacing:-.045em;margin:10px 0}h2{font-size:20px;letter-spacing:-.025em}p,small{color:#4e685f}.tabs{justify-content:flex-start;gap:6px;flex-wrap:wrap;margin:0 0 16px}.tabs button{border-radius:99px;padding:9px 18px;border:1px solid #cbd9d1;color:#2b5045}.tabs [aria-pressed=true]{background:#16483d;color:white;border-color:#16483d}.layout{display:grid;grid-template-columns:minmax(315px,34%) minmax(0,1fr);gap:18px;align-items:start}.box,.hero{padding:24px 26px;border-radius:19px;border:1px solid #d9e4dd;background:white}.inputs .row{margin-bottom:15px}.inputs label{display:grid;grid-template-columns:1fr 102px;align-items:center;gap:9px;font-size:14px;margin:10px 0}input,textarea{width:100%;padding:9px;border:1px solid #c7d5cf;background:#f9fbf8;border-radius:8px;font:inherit;color:#133e33}input{text-align:right}input:invalid{border-color:#b24b20}:focus-visible{outline:3px solid #469a83;outline-offset:2px}summary{cursor:pointer;font-weight:600;margin:18px 0 10px}.save{width:100%;background:#e6f2ed;color:#13594d;margin-top:8px}#invalid{color:#a7421e}.right{display:grid;gap:16px}.hero{background:#103e35;color:#fff;border:0}.hero .kicker{color:#b8e3cf}.hero h2{font-size:clamp(24px,3vw,33px);line-height:1.2;margin:8px 0 18px;overflow-wrap:anywhere;color:#cdf9b1}.hero h2[data-gap=yes]{color:#ffcf99}#metrics,#points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}#metrics{padding-top:14px;border-top:1px solid #507369}#metrics small{color:#c6e1d7}strong{display:block;font-size:clamp(17px,1.9vw,24px);line-height:1.35;letter-spacing:-.03em;overflow-wrap:anywhere}svg{display:block;width:100%;height:auto;margin:12px 0}svg text{font:13px Arial;fill:#48675d}.box p,footer{font-size:14px}.more p,.research p{margin-top:7px}.research{margin-top:18px;display:grid;grid-template-columns:32% minmax(0,1fr);gap:34px}.research h2{margin-top:7px}textarea{font:14px/1.55 monospace;resize:vertical;height:172px;margin-top:14px}#points{grid-template-columns:repeat(4,1fr)}#points strong{font-size:18px}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:0 0 16px}.legend span:before{content:'● ';color:#167765}.legend span:nth-child(2):before{color:#bb592b}.legend span:nth-child(3):before{color:#4b60b1}.legend span:nth-child(4):before{color:#943962}footer{margin:24px 0 36px}.stale{opacity:.36}
+@media(max-width:840px){.wrap{padding:0 16px}.layout,.research{grid-template-columns:minmax(0,1fr)}.intro{display:block;margin:26px 0 20px}.intro a{margin-top:16px}.inputs label{grid-template-columns:1fr 113px}.box,.hero{padding:18px}.tabs button{padding:7px 11px}.hero{grid-row:1}.right{display:contents}.research{gap:18px}#metrics{gap:8px}#points{grid-template-columns:repeat(2,1fr)}#metrics small{display:block;font-size:12px;line-height:1.2;min-height:30px}.brand{font-size:17px}.row,nav{gap:7px}header .wrap{height:60px}nav a{font-size:13px}svg text{font-size:18px}}
+@media print{body{background:white}header,.primary,button,.tabs,.inputs,.research textarea,footer{display:none}.layout,.research{display:block}.hero,.box{break-inside:avoid}.hero *{color:#143f35!important}.hero{background:white}.research{break-before:page}}
+</style>
+
+</head>
+<body>
+<header><div class="wrap"><div class="brand"><b>F</b> Founder Kit <small>2.0</small></div><nav><button id="language" type="button">RU</button><a href="https://github.com/ElieW-tech/founder-kit" target="_blank" rel="noopener">GitHub ↗</a></nav></div></header>
+<main class="wrap">
+<div class="intro"><div><div class="kicker" data-i="lab"></div><h1 data-i="title"></h1><p data-i="subtitle"></p></div><a class="primary" data-i="download" href="https://github.com/ElieW-tech/founder-kit/releases/download/v2.0.0/founder-kit-2.0.0.zip"></a></div>
+<div class="tabs" id="models"></div>
+<div class="layout">
+<section class="box inputs"><div class="row"><h2 data-i="inputs"></h2><button id="reset" data-i="reset"></button></div><div id="form"></div><details id="details"><summary data-i="more"></summary><div id="extra"></div></details><p id="invalid" role="alert"></p><button class="save" id="json" data-i="save"></button></section>
+<div class="right">
+<section class="hero"><div class="kicker" data-i="result"></div><h2 id="verdict" aria-live="polite"></h2><div id="metrics"></div></section>
+<section class="box plot"><div class="row"><h2 data-i="cash"></h2><small id="currency"></small></div><div id="graph"></div><p id="caption"></p></section>
+<section class="box more"><h2 data-i="notes"></h2><p data-i="method"></p><p id="type"></p></section>
+</div></div>
+<section class="box research"><div><div class="kicker">VAN WESTENDORP</div><h2 data-i="survey"></h2><p data-i="help"></p><textarea spellcheck="false" maxlength="60000" id="answers" aria-label="CSV"></textarea><div class="row"><button id="demo" data-i="demo"></button><button id="clear" data-i="clear"></button></div></div><div><p id="counts" aria-live="polite"></p><div id="priceGraph"></div><div id="points"></div><p data-i="caveat"></p></div></section>
+<footer><span data-i="privacy"></span><button id="print" data-i="print"></button></footer>
+</main><script>const presets={
+  "product": {
+    "project": "demo-product",
+    "currency": "USD",
+    "unit": "box",
+    "price": 50,
+    "fee_pct": 10,
+    "variable": [
+      {
+        "label": "Production",
+        "cost": 18
+      },
+      {
+        "label": "Delivery",
+        "cost": 2
+      }
+    ],
+    "fixed_monthly": [
+      {
+        "label": "Team",
+        "cost": 10000
+      }
+    ],
+    "startup": [
+      {
+        "label": "Tooling",
+        "cost": 5000
+      }
+    ],
+    "days_per_month": 20,
+    "plan_per_day": 40,
+    "capacity_per_day": 60,
+    "opening_inventory": 14400,
+    "budget": 16000,
+    "model": "product",
+    "prepaid_cost_per_unit": 18
+  },
+  "saas": {
+    "project": "demo-saas",
+    "currency": "USD",
+    "unit": "subscriber-month",
+    "price": 45,
+    "fee_pct": 0,
+    "variable": [
+      {
+        "label": "Hosting",
+        "cost": 6
+      }
+    ],
+    "fixed_monthly": [
+      {
+        "label": "Team",
+        "cost": 10000
+      }
+    ],
+    "startup": [
+      {
+        "label": "Tooling",
+        "cost": 5000
+      }
+    ],
+    "days_per_month": 30,
+    "plan_per_day": 2,
+    "capacity_per_day": 1200,
+    "budget": 35000,
+    "model": "saas",
+    "acquiring_pct": 2,
+    "cac": 85,
+    "churn_pct": 5,
+    "initial_customers": 30,
+    "conversion_pct": 3
+  },
+  "agency": {
+    "project": "demo-agency",
+    "currency": "USD",
+    "unit": "project",
+    "price": 3200,
+    "fee_pct": 0,
+    "variable": [
+      {
+        "label": "Delivery team",
+        "cost": 750
+      }
+    ],
+    "fixed_monthly": [
+      {
+        "label": "Team",
+        "cost": 10000
+      }
+    ],
+    "startup": [
+      {
+        "label": "Tooling",
+        "cost": 5000
+      }
+    ],
+    "days_per_month": 20,
+    "plan_per_day": 0.3,
+    "capacity_per_day": 0.4,
+    "budget": 20000,
+    "model": "agency",
+    "profit_tax_pct": 15,
+    "acquiring_pct": 2,
+    "cac": 300
+  },
+  "marketplace": {
+    "project": "demo-marketplace",
+    "currency": "USD",
+    "unit": "shipment",
+    "price": 65,
+    "fee_pct": 16,
+    "variable": [
+      {
+        "label": "Production",
+        "cost": 18
+      },
+      {
+        "label": "Delivery",
+        "cost": 2
+      }
+    ],
+    "fixed_monthly": [
+      {
+        "label": "Team",
+        "cost": 10000
+      }
+    ],
+    "startup": [
+      {
+        "label": "Tooling",
+        "cost": 5000
+      }
+    ],
+    "days_per_month": 20,
+    "plan_per_day": 40,
+    "capacity_per_day": 60,
+    "opening_inventory": 12600,
+    "budget": 24500,
+    "model": "marketplace",
+    "prepaid_cost_per_unit": 18,
+    "return_pct": 12,
+    "return_cost": 5,
+    "defect_pct": 3,
+    "turnover_tax_pct": 4,
+    "acquiring_pct": 2,
+    "cac": 6,
+    "conversion_pct": 4
+  }
+};
+const sample="too_cheap,cheap,expensive,too_expensive\n12,20,35,49\n15,23,38,53\n19,28,40,55\n20,32,44,58\n23,34,47,59\n25,37,48,63\n28,39,51,64\n30,42,54,68\n34,45,58,72\n38,48,60,75";
+
+"use strict";
+// Browser subset: level monthly volumes, prepaid stock, immediate settlement.
+function economics(p) {
+  const recurring=p.model==="saas", churn=(p.churn_pct||0)/100;
+  const cac=p.cac||0, ret=(p.return_pct||0)/100;
+  const sum=rows=>rows.reduce((a,b)=>a+b.cost,0);
+  const fixed=sum(p.fixed_monthly), monthly=p.plan_per_day*p.days_per_month;
+  const netSale=p.price*(1-ret);
+  const direct=sum(p.variable)/(1-(p.defect_pct||0)/100)+ret*(p.return_cost||0);
+  const before=netSale*(1-(p.fee_pct+(p.turnover_tax_pct||0))/100)
+                 -p.price*(p.acquiring_pct||0)/100-direct;
+  const contribution=before-cac*(recurring?churn:1);
+  let inv=p.opening_inventory||0, active=p.initial_customers||0;
+  let cash=-sum(p.startup)-inv, profit=0, revenue=0;
+  const balances=[cash];
+  for(let i=0;i<12;i++){
+    active=recurring?active*(1-churn)+monthly:monthly;
+    const op=before*active-cac*monthly-fixed;
+    const result=op-Math.max(0,op)*(p.profit_tax_pct||0)/100;
+    const released=Math.min(inv,active*(p.prepaid_cost_per_unit||0));
+    inv-=released;
+    profit+=result;
+    revenue+=active*netSale;
+    cash+=result+released;
+    balances.push(cash);
+  }
+  const need=-Math.min(...balances);
+  const ratio=fixed/contribution;
+  const be=contribution>1e-10?Math.ceil(ratio-1e-10):null;
+  return {profit,revenue,contribution,need,gap:Math.max(0,need-p.budget),
+          be,balances:balances.map(x=>x+p.budget),
+          ltv:recurring&&churn?before/churn:null};
+}
+
+function survey(text){
+  const valid=[];
+  let excluded=0;
+  for(const line of text.trim().split(/\r?\n/)){
+    if(!line.trim()||/^too_cheap[,;\t]/i.test(line.trim()))continue;
+    const values=line.trim().split(/[;\t]/.test(line)?/[;\t]/:/,/).map(x=>Number(x.trim().replace(",",".")));
+    if(values.length!==4||values.some((v,i)=>!(v>0&&Number.isFinite(v))||(i&&values[i-1]>=v)))excluded++;
+    else valid.push(values);
+  }
+  if(!valid.length)return {n:0,excluded};
+  const cols=[0,1,2,3].map(i=>valid.map(a=>a[i]).sort((a,b)=>a-b));
+  const xs=Array.from(new Set(valid.flat())).sort((a,b)=>a-b);
+  const curves=cols.map((col,i)=>{
+    let j=0;
+    return xs.map(x=>{
+      while(j<col.length&&(i<2?col[j]<x:col[j]<=x))j++;
+      return i<2?col.length-j:j;
+    });
+  });
+  function cross(a,b){
+    const lo=cols[a][valid.length-1],hi=cols[b][0];
+    if(lo<hi)return [lo,hi];
+    const diff=curves[a].map((v,i)=>v-curves[b][i]);
+    const zeros=xs.filter((_,i)=>diff[i]===0);
+    if(zeros.length)return [zeros[0],zeros[zeros.length-1]];
+    const j=diff.findIndex(n=>n<0);
+    const x=xs[j-1]+(xs[j]-xs[j-1])*diff[j-1]/(diff[j-1]-diff[j]);
+    return [x,x];
+  }
+  return {n:valid.length,excluded,xs,curves:curves.map(line=>line.map(y=>100*y/valid.length)),
+    intervals:{PMC:cross(0,2),OPP:cross(0,3),IPP:cross(1,2),PME:cross(1,3)}};
+}
+if(typeof module!=="undefined")module.exports={economics,survey};
+
+"use strict";
+const $=id=>document.getElementById(id);
+let ru=navigator.language.startsWith("ru"),model="product",state={};
+const T=(a,b)=>ru?b:a;
+const texts={
+ lab:["LAUNCH CALCULATOR","КАЛЬКУЛЯТОР ЗАПУСКА"],title:["Can you fund the first year?","Хватит ли денег на первый год?"],
+ subtitle:["Change the assumptions. See when cash runs short.","Меняйте исходные данные и следите за остатком денег."],
+ download:["Download plugin ↓","Скачать плагин ↓"],inputs:["Inputs · USD","Параметры · USD"],reset:["Reset","Сбросить"],
+ result:["YEAR ONE · USD","ПЕРВЫЙ ГОД · USD"],more:["Fees, taxes and losses","Комиссии, налоги и потери"],
+ save:["Save numbers.json","Сохранить numbers.json"],cash:["Cash by month","Остаток по месяцам"],
+ notes:["Model assumptions","Условия расчёта"],
+ method:["Synthetic starting values. All amounts in USD. Constant monthly volume, immediate settlement. Taxes use retained sales and positive monthly profit. Costs may fall due earlier within a month. No financing or automatic tax advice.","Примеры вымышлены. Суммы в долларах США. Объём стабилен, оплата сразу. Налоги считаются с выкупленной выручки и положительной месячной прибыли. Внутри месяца денег может потребоваться больше. Финансирование и особенности местного законодательства не учитываются."],
+ survey:["What price feels right?","Как покупатели воспринимают цену?"],
+ help:["Paste one row per buyer. Four increasing prices in USD, from too cheap to a bargain, expensive and too expensive. Separate with commas, tabs or semicolons.","Вставьте по строке на покупателя. Нужны четыре возрастающие цены в долларах — слишком дёшево, выгодно, дорого и слишком дорого. Разделитель — запятая, табуляция или точка с запятой."],
+ demo:["Use example","Пример"],clear:["Clear","Очистить"],privacy:["Calculations stay in this tab. No sign-in, storage or analytics.","Расчёты выполняются в этой вкладке. Без регистрации, хранения данных и аналитики."],
+ print:["Print / PDF","Печать / PDF"],caveat:["Ranges indicate ties. Perceived value does not predict sales. Test with paying customers.","Интервалы показывают неоднозначность оценки. Проверьте восприятие цены реальными покупками."],
+ product:["Product","Товар"],saas:["Subscription","Подписка"],agency:["Agency","Услуги"],marketplace:["Marketplace","Маркетплейс"],
+ price:["Unit price","Цена за единицу"],cost:["Direct cost per unit","Прямые расходы на единицу"],qty:["Orders per month","Заказов в месяц"],fixed:["Fixed costs per month","Постоянные в месяц"],
+ budget:["Available cash","Доступно денег"],startup:["Setup, excluding stock","Запуск без запаса"],opening_inventory:["Prepaid stock total","Аванс за весь запас"],prepaid_cost_per_unit:["Prepaid part per unit","Из них на единицу"],
+ cac:["CAC per acquisition","Цена привлечения"],initial_customers:["Starting subscribers","Подписчиков на старте"],churn_pct:["Monthly churn %","Уход за месяц, %"],
+ fee_pct:["Platform fee %","Комиссия площадки, %"],acquiring_pct:["Payment fee %","Эквайринг, %"],turnover_tax_pct:["Turnover tax %","Налог с оборота, %"],
+ profit_tax_pct:["Profit tax %","Налог с прибыли, %"],return_pct:["Refunds %","Возвраты, %"],return_cost:["Cost per refund","Затраты на возврат"],defect_pct:["Defects %","Брак, %"],
+ capacity:["Monthly capacity","Мощность за месяц"]};
+const label=k=>T(...texts[k]);
+const fmt=x=>x==null?"—":new Intl.NumberFormat(ru?"ru-RU":"en-US",{maximumFractionDigits:2}).format(x);
+const compact=x=>new Intl.NumberFormat(ru?"ru-RU":"en-US",{notation:"compact",maximumFractionDigits:1}).format(x);
+function chart(xs,lines,percent=false){
+ const lo=Math.min(0,...lines.map(l=>Math.min(...l))),hi=Math.max(percent?100:1,...lines.map(l=>Math.max(...l)));
+ const x=v=>78+594*(v-xs[0])/(xs[xs.length-1]-xs[0]||1),y=v=>22+188*(hi-v)/(hi-lo);
+ const colors=["#167765","#bb592b","#4b60b1","#943962"];
+ let g='<svg viewBox="0 0 700 250" role="img" aria-label="'+label(percent?"survey":"cash")+'">';
+ for(let i=0;i<=4;i++){
+   const v=lo+(hi-lo)*i/4;
+   g+='<path d="M78 '+y(v)+'H672" stroke="#dce5df"/><text x="68" y="'+(y(v)+5)+'" text-anchor="end">'+compact(v)+(percent?"%":"")+'</text>';
+ }
+ if(!percent)g+='<path d="M78 '+y(0)+'H672" stroke="#b24a2b" stroke-dasharray="5 4"/>';
+ lines.forEach((line,i)=>{
+   g+='<polyline fill="none" stroke="'+colors[i]+'" stroke-width="3.6" points="'+line.map((v,j)=>x(xs[j])+','+y(v)).join(" ")+'"/>';
+   if(!percent)line.forEach((v,j)=>{
+     g+='<circle r="5" cx="'+x(xs[j])+'" cy="'+y(v)+'" fill="'+(v<0?"#b34a22":colors[0])+'"><title>'+j+' · '+fmt(v)+'</title></circle>';
+   });
+ });
+ for(let i=0;i<=6;i++){
+   const v=xs[0]+(xs[xs.length-1]-xs[0])*i/6;
+   g+='<text x="'+x(v)+'" y="241" text-anchor="middle">'+compact(v)+'</text>';
+ }
+ return g+'</svg>';
+}
+function reset(){
+ const p=presets[model];
+ state={...p,cost:p.variable.reduce((a,b)=>a+b.cost,0),fixed:p.fixed_monthly[0].cost,startup:p.startup[0].cost,
+ qty:p.plan_per_day*p.days_per_month,capacity:p.capacity_per_day*(model==="saas"?1:p.days_per_month)};
+ $("details").open=model==="marketplace";
+ draw();
+}
+function read(){
+ const base=presets[model],p=JSON.parse(JSON.stringify(base));
+ for(const input of document.querySelectorAll(".inputs input")){
+   const k=input.name;
+   if(["cost","fixed","startup","qty","capacity"].includes(k))continue;
+   p[k]=state[k]||0;
+ }
+ p.variable=[{label:"Direct costs",cost:state.cost}]; p.startup[0].cost=state.startup;p.fixed_monthly[0].cost=state.fixed;
+ p.plan_per_day=state.qty/p.days_per_month;p.capacity_per_day=state.capacity/(model==="saas"?1:p.days_per_month);
+ return p;
+}
+function update(){
+ const p=read(),sub=model==="saas";
+ const err=!!document.querySelector(".inputs input:invalid")||(p.opening_inventory>0&&(!p.prepaid_cost_per_unit||p.prepaid_cost_per_unit>state.cost));
+ $("invalid").textContent=err?T("Check values and prepaid cost per unit (positive, within direct cost for prepaid stock).","Проверьте значения. При авансе на единицу нужна положительная сумма в пределах прямых затрат."):"";
+ $("json").disabled=err;
+ document.querySelectorAll(".hero,.plot,.more").forEach(el=>el.hidden=err);
+ if(err)return;
+ const b=economics(p),gap=b.gap>0.005;
+ $("verdict").dataset.gap=gap?"yes":"no";
+ $("verdict").textContent=gap?T("Funding gap · ","Не хватает ")+fmt(b.gap)+" USD":T("Cash buffer · ","Запас денег ")+fmt(Math.max(0,p.budget-b.need))+" USD";
+ $("metrics").innerHTML=[[T("Funding needed","Нужно средств"),b.need],[T("Year profit","Прибыль за год"),b.profit],[sub?T("Break-even users","Порог подписчиков"):T("Break-even / mo","Порог за месяц"),b.be]].map(([label,v])=>'<div><small>'+label+'</small><strong>'+fmt(v)+'</strong></div>').join("");
+ $("graph").innerHTML=chart(b.balances.map((_,i)=>i),[b.balances]);
+ $("currency").textContent="USD";
+ const min=Math.min(...b.balances);
+ $("caption").textContent=T("Lowest balance · ","Минимум · ")+fmt(min)+" USD · "+T("month ","месяц ")+b.balances.indexOf(min)+T(". Month 0 includes startup expenses.",". В месяце 0 учтены затраты на запуск.");
+ const peak=sub?Math.max(p.initial_customers,p.initial_customers*(1-p.churn_pct/100)**12+state.qty*(p.churn_pct?(1-(1-p.churn_pct/100)**12)/(p.churn_pct/100):12)):state.qty;
+ $("type").textContent=(peak>state.capacity+1e-9?T("Plan exceeds capacity. ","План превышает мощность. "):"")+
+ (b.be===null?T("No break-even at this price. ","При такой цене нет точки безубыточности. "):"")+
+ (sub?"LTV · "+fmt(b.ltv)+" USD. "+T("Break-even assumes replacement of churned subscribers.","Порог предполагает замещение ушедших подписчиков."):T("Unit contribution · ","Вклад с заказа · ")+fmt(b.contribution)+" USD.");
+}
+function pricing(){
+ const r=survey($("answers").value);
+ $("counts").textContent=($("answers").value===sample?T("Synthetic example · ","Условный пример · "):"")+T("Valid ","Принято ")+r.n+T(" · Excluded "," · Исключено ")+r.excluded;
+ $("priceGraph").innerHTML=r.n?chart(r.xs,r.curves,true)+'<div class="legend">'+T(["Too cheap","Bargain","Expensive","Too expensive"],["Слишком дёшево","Выгодно","Дорого","Слишком дорого"]).map(t=>"<span>"+t+"</span>").join("")+"</div>":"";
+ $("points").innerHTML=r.n?Object.entries(r.intervals).map(([k,pair])=>"<div><small>"+k+"</small><strong>"+Array.from(new Set(pair.map(fmt))).join("–")+"</strong></div>").join(""):"";
+}
+function draw(){
+ document.documentElement.lang=ru?"ru":"en"; $("language").textContent=ru?"EN":"RU";
+ document.querySelectorAll("[data-i]").forEach(el=>el.textContent=label(el.dataset.i));
+ $("models").replaceChildren();
+ for(const key of Object.keys(presets)){
+   const btn=document.createElement("button");btn.textContent=label(key);btn.setAttribute("aria-pressed",key===model);
+   btn.onclick=()=>{if(model!==key){model=key;reset();}};$("models").append(btn);
+ }
+ const sub=model==="saas";
+ const titles=sub?{qty:T("New accounts / month","Новых в месяц"),capacity:T("Active user capacity","Лимит активных"),price:T("Price per month","Цена месяца")}:{};
+ function inputs(id,keys){
+   $(id).replaceChildren();
+   for(const key of keys){
+     const lbl=document.createElement("label"),el=document.createElement("input");
+     lbl.textContent=titles[key]||label(key);el.name=key;el.type="number";el.step="any";el.required=true;el.min=key==="price"?0.01:0;el.max=key.endsWith("_pct")?99.9999:1e12;
+     el.value=state[key]??0;el.oninput=()=>{state[key]=el.valueAsNumber;update();};lbl.append(el);$(id).append(lbl);
+   }
+ }
+ inputs("form",["price","cost","qty","fixed","budget","startup","cac",...(sub?["initial_customers","churn_pct"]:model==="agency"?[]:["opening_inventory","prepaid_cost_per_unit"])]);
+ inputs("extra",["capacity","fee_pct","acquiring_pct","turnover_tax_pct","profit_tax_pct",...(sub?[]:["return_pct","return_cost","defect_pct"])]);
+ update();pricing();
+}
+$("reset").onclick=reset;$("print").onclick=()=>window.print();
+$("language").onclick=()=>{ru=!ru;draw();};
+$("answers").value=sample;$("answers").oninput=pricing;
+$("clear").onclick=()=>{$("answers").value="";pricing();};
+$("demo").onclick=()=>{$("answers").value=sample;pricing();};
+$("json").onclick=()=>{
+ const a=document.createElement("a");const p=read();p.project="local-"+model;
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(p,null,2)],{type:"application/json"}));
+ a.download="numbers.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+reset();
+</script></body></html>

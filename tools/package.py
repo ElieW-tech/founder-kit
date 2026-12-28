@@ -7,6 +7,7 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 SKILL_FILES = (
     "LICENSE", "SKILL.md", "agents/openai.yaml",
+    "references/v2.md", "references/operator.ru.md", "references/operator.en.md",
     "references/analysis.md", "references/tools.md", "references/review.en.md",
     "references/tools.en.md", "references/checks.ru.md", "references/checks.en.md",
     "scripts/compile.py", "scripts/language.py", "scripts/panel.py",

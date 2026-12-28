@@ -1,0 +1,92 @@
+name: Founder Kit checks and release
+on:
+  push:
+    branches: [main, 'feature/**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Rebuild and verify bilingual documents and packages
+        run: |
+          python3 tools/package.py
+          python3 tools/offline.py
+          python3 tools/check_docs.py
+          git diff --exit-code -- downloads
+          python3 -m unittest discover -s tests -v
+      - name: Browser and saved-input checks
+        run: |
+          python3 skills/founder/scripts/report.py examples/marketplace/numbers.json --survey examples/survey.csv --risk --out /tmp/founder-report.html
+          npm install --prefix /tmp/qa --ignore-scripts --no-audit --no-fund playwright-core@1.55.0
+          NODE_PATH=/tmp/qa/node_modules node tests/browser.cjs
+          python3 skills/founder/scripts/unit_economics.py /tmp/web-numbers.json --json > /dev/null
+      - name: Verify public demo before the first 2.0 deployment
+        if: github.repository == 'ElieW-tech/founder-kit' && github.ref == 'refs/heads/feature/founder-kit-2'
+        run: CHECK_PAGES=1 NODE_PATH=/tmp/qa/node_modules node tests/browser.cjs
+  integrations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Optional MCP and document integrations
+        run: |
+          python -m pip install -r requirements-mcp.txt -r requirements-export.txt jsonschema
+          python tests/mcp_smoke.py
+          python tests/optional.py
+  release:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'ElieW-tech/founder-kit'
+    needs: [test, integrations]
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    concurrency: founder-kit-release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Assemble versioned assets
+        run: |
+          python3 tools/package.py
+          python3 tools/offline.py
+          python3 tools/check_docs.py
+          git diff --exit-code -- downloads
+      - name: Publish only a new version and verify downloaded files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(jq -er '.version' plugin.json)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          tag="v$version"
+          if gh release view "$tag" --json isDraft --jq '.isDraft' > /tmp/founder-status; then
+            if grep -qx true /tmp/founder-status; then
+              echo "An existing draft needs review."
+              exit 1
+            fi
+            echo "Keeping release $tag unchanged."
+            exit 0
+          fi
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA"
+          grep -Fq "/$tag/founder-kit-$version.zip" RELEASE.md
+          cd downloads
+          zip="founder-kit-$version.zip"
+          sha256sum "$zip" founder-calculator.html > /tmp/SHA256SUMS.txt
+          gh release create "$tag" "$zip" founder-calculator.html /tmp/SHA256SUMS.txt --target "$GITHUB_SHA" --title "Founder Kit $tag" --notes-file ../RELEASE.md --latest
+          gh release download "$tag" --dir /tmp/verified
+          cd /tmp/verified
+          sha256sum -c /tmp/SHA256SUMS.txt
+          cmp SHA256SUMS.txt /tmp/SHA256SUMS.txt

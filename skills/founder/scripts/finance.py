@@ -85,7 +85,7 @@ def analyse(s, price=None, volume=1, factor=1, *, delay_days=0):
     profit = sum(m["profit"] for m in months)
     revenue = sum(m["revenue"] for m in months)
     target = active if saas else plan*days
-    target_profit = (active*before_cac-plan*days*cac-fixed if saas else target*margin-fixed)
+    target_profit = (active*before_cac-months[-1]["new"]*cac-fixed if saas else target*margin-fixed)
     target_profit -= max(0,target_profit)*rate("profit_tax_pct")
     flags = []
     if margin <= 0:
@@ -103,7 +103,7 @@ def analyse(s, price=None, volume=1, factor=1, *, delay_days=0):
     if "budget" in s and val("budget") < -low:
         flags.append(tr("Funding shortfall","Доступных денег недостаточно"))
     ltv = before_cac/churn if saas and churn else None
-    return dict(project=s["project"], model=s.get("model","product"), currency=s["currency"],
+    return dict(retained_revenue_unit=revenue_unit, project=s["project"], model=s.get("model","product"), currency=s["currency"],
                 unit=s["unit"], price=p, variable=revenue_unit-margin, contribution=margin,
                 contribution_pct=100*margin/revenue_unit, fixed=fixed, startup=initial,
                 opening_balance=-initial-val("opening_inventory"), plan_per_day=plan,

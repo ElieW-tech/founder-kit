@@ -1,16 +1,35 @@
 # Founder Kit
 
-[English](README.md) · [Установочный ZIP](downloads/founder-kit-1.0.0.zip) · [Примеры](examples/) · [MIT](LICENSE)
+[English](README.md) · [Установочный ZIP](downloads/founder-kit-2.0.0.zip) · [Примеры](examples/) · [MIT](LICENSE)
 
 **Стоит ли оплачивать первую партию?** Founder помогает рассчитать, сколько денег потребуется до первых продаж, понять возможные причины отказа покупателей и выбрать проверку перед следующими расходами. Один навык для ChatGPT и Codex работает на русском и английском языках.
 
 > **Пример решения** · Вымышленный органайзер приносит 25 долларов с продажи до постоянных расходов. Предоплата за 800 штук и оснастку составляет 19 400 долларов. При бюджете 16 000 долларов до первой продажи не хватает 3 400. До заказа стоит договориться о меньшей предоплате или найти недостающую сумму.
 
+[Открыть калькулятор](https://eliew-tech.github.io/founder-kit/) · [Калькулятор без сети](downloads/founder-calculator.html) · [Релизы](https://github.com/ElieW-tech/founder-kit/releases/latest)
+
+## Первый расчёт за десять вопросов
+
+> @founder init Я хочу запустить подписку. Задавай по одному вопросу, затем покажи, когда закончатся деньги и что изменится при росте стоимости привлечения.
+
+Файлы заранее не нужны. Доступны четыре примера — [товар](examples/product/numbers.json), [подписка](examples/saas/numbers.json), [агентство](examples/agency/numbers.json), [маркетплейс](examples/marketplace/numbers.json). Интервью принимает ваши значения, а в браузере можно начать с готового примера и сохранить numbers.json. Для расчёта цен вставьте ответы по четыре числа в строке.
+
+[![Расчёт первой партии с дефицитом 3 400 долларов](media/calculator.png)](https://eliew-tech.github.io/founder-kit/)
+
+## Возможности версии 2.0.0
+
+- Финансовая модель учитывает стоимость привлечения, ежемесячный отток, LTV, брак, возвраты, комиссии, эквайринг и заданные ставки налогов. Упрощённые ставки служат для сценариев и не заменяют налоговый расчёт.
+- Монте-Карло показывает долю сценариев с дефицитом денег при заданных условиях. Анализ чувствительности ранжирует изменения по порогу безубыточности. При росте конверсии на один процентный пункт трафик и затраты на привлечение остаются прежними.
+- Автономный HTML-отчёт содержит график денег, таблицу за год и, при наличии ответов, четыре ценовые кривые. Пример ниже построен на вымышленных данных маркетплейса.
+- [Управленческие режимы](skills/founder/references/operator.ru.md) включают audit, portfolio, investor, funding, red-team, tracker и export. Аудит, записка инвестору, анализ финансирования и критический разбор работают в диалоге. Сравнение проектов, план-факт и экспорт также доступны из терминала.
+
+![Фрагмент отчёта по маркетплейсу](media/preview.png)
+
 ## Как установить
 
 Выберите один способ. Перед установкой изучите [инструкции](skills/founder/SKILL.md) и [код](skills/founder/scripts/).
 
-**Веб-версия ChatGPT** · Откройте [установочный файл](downloads/founder-kit-1.0.0.zip) и нажмите **Download raw file** на GitHub. В ChatGPT выберите **Plugins → Add ZIP file** и укажите скачанный архив без распаковки. Пройдите проверку, если она появится. Введите `@` и выберите Founder. Доступность импорта зависит от аккаунта и прав в рабочем пространстве. Полный архив проекта с примерами и тестами для этой операции не подходит. [Справка OpenAI](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt).
+**Веб-версия ChatGPT** · Откройте [установочный файл](downloads/founder-kit-2.0.0.zip) и нажмите **Download raw file** на GitHub. В ChatGPT выберите **Plugins → Add ZIP file** и укажите скачанный архив без распаковки. Пройдите проверку, если она появится. Введите `@` и выберите Founder. Доступность импорта зависит от аккаунта и прав в рабочем пространстве. Полный архив проекта с примерами и тестами для этой операции не подходит. [Справка OpenAI](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt).
 
 **Codex CLI или расширение для редактора** · Распакуйте установочный ZIP. Скопируйте папку `skills/founder` целиком в `~/.agents/skills/founder` для личного использования или в `.agents/skills/founder` внутри конкретного проекта. Сначала проверьте, нет ли там вашей версии. Итоговый путь должен оканчиваться на `founder/SKILL.md`. Выберите `$founder` или откройте `/skills`. [Расположение навыков](https://learn.chatgpt.com/docs/build-skills).
 
@@ -69,3 +88,40 @@ python3 skills/founder/scripts/panel.py init demo-panel --customer examples/cust
 - Уточняйте сроки, налоги, правовые требования и права у профильных специалистов. Денежная модель учитывает старт и конец каждого месяца. Сверяйте график оплат и движение запасов. Проверка плана опирается на заявленные исходные данные.
 - После правок соберите ZIP командой `python3 tools/package.py` и повторите тесты. Для обновления установленной копии потребуется импортировать новую версию.
 - За основу взята идея [Founder Skill Джейка Скинкариола](https://github.com/Jakeschincariol/founder-skill). Независимая двуязычная реализация дополнена пятью проверками и расчётом оборотных средств. Проект не связан с OpenAI, авторами исходной разработки или упомянутых методик. [Лицензия MIT](LICENSE).
+
+## Локальные расчёты и экспорт
+
+Команды запускаются из корня репозитория. Для русского интерфейса задайте `export FOUNDER_LANG=ru`. В Windows замените $S на путь к скриптам.
+
+```sh
+S=skills/founder/scripts
+python3 "$S/interview.py" --out ../numbers.json
+python3 "$S/unit_economics.py" examples/marketplace/numbers.json --sensitivity --monte-carlo 1000 --seed 7
+python3 "$S/report.py" examples/marketplace/numbers.json --risk --survey examples/survey.csv --out ../report.html
+python3 "$S/management.py" tracker examples/product/numbers.json --actuals examples/actuals.csv
+python3 "$S/management.py" portfolio examples/product/numbers.json examples/agency/numbers.json
+```
+
+[Методика и допущения](skills/founder/references/v2.md) · [Схема данных](skills/founder/scripts/numbers.schema.json). Для экспорта финансовой таблицы установите в виртуальное окружение `python -m pip install -r requirements-export.txt`. Запустите `python skills/founder/scripts/management.py export examples/product/numbers.json --out ../ledger.xlsx`. Доступны расширения .docx и .pdf. Для PDF добавьте --font и путь к шрифту TTF с кириллицей. Без этих зависимостей остаются доступны HTML, JSON и текстовые расчёты.
+
+## Локальный MCP-сервер
+
+Для клиента с локальным stdio создайте отдельное окружение Python 3.11 или новее командой `python3 -m venv .venv`. Установите SDK через `.venv/bin/python -m pip install -r requirements-mcp.txt`. Замените оба абсолютных пути ниже. В Windows интерпретатор находится в .venv/Scripts/python.exe. Настройки зависят от клиента. Включайте сервер только на своём компьютере, не передавайте конфиденциальные данные без проверки условий клиента.
+
+```json
+{
+  "mcpServers": {
+    "founder": {
+      "command": "/absolute/path/to/.venv/bin/python",
+      "args": ["/absolute/path/to/founder-kit/skills/founder/scripts/mcp_server.py"],
+      "env": {"FOUNDER_LANG": "ru"}
+    }
+  }
+}
+```
+
+Проверка через `.venv/bin/python tests/mcp_smoke.py` вызывает шесть инструментов. Протокол проверен локально. Совместимость с конкретным редактором проверяйте отдельно.
+
+## Сборка
+
+При каждом изменении main проверяются тесты, структура двух README, команды и ссылки, соответствие архива исходникам, примеры и браузер. Изменения содержания переводов проверяет редактор. Для новой версии измените номер в plugin.json и ссылках, обновите описания релиза, запустите `python3 tools/web_data.py`, `python3 tools/offline.py` и `python3 tools/package.py`. Публикация происходит после успешных проверок при новом номере версии. Предыдущие релизы не заменяются. Ветка gh-pages содержит только статические файлы из docs.

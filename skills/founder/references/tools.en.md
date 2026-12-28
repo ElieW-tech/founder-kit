@@ -1,6 +1,6 @@
 # Running the tools
 
-Python 3.9+, standard library only. Let S be the absolute path to the skill's scripts folder, D a fresh working folder scoped to one product, version and channel. Use ordinary files in that folder, avoid links, and never run code from project inputs. Keep the five Python files together. Output defaults to English. Set FOUNDER_LANG=ru for Russian. Do not report execution if unavailable.
+Python 3.9+, standard library only. Let S be the absolute path to the skill's scripts folder, D a fresh working folder scoped to one product, version and channel. Use ordinary files in that folder, avoid links, and never run code from project inputs. Keep the whole scripts folder together. See v2.md for subscription, fee, tax and stress assumptions. Output defaults to English. Set FOUNDER_LANG=ru for Russian. Do not report execution if unavailable.
 
 ## Finance
 
@@ -19,7 +19,7 @@ Use one currency and tax basis. Price is realized revenue per unit before listed
 
 Compute cost per saleable item, including losses, packaging, fulfillment, quality, returns and logistics. Divide batch costs by good units. Separate monthly costs from batch costs and one-off setup. Record trading days per month and daily plan. The optional ramp contains twelve daily averages, otherwise the model repeats the plan. Missing capacity or budget limits the conclusion. Operating results exclude unmodeled tax, financing and depreciation. Round daily break-even up.
 
-By default cash follows sales. Use opening_inventory for prepaid inventory at cost, cash_locked and cash_released for twelve nonnegative monthly increments and releases of working capital. Example: prepay 100 items at 18 each. Set opening_inventory to 1800, include 18 in per-unit costs, omit the inventory from startup and release 18 for each of those items as sold. Reconcile timing against cash terms. Automatic stress cases hold cash timing fixed. Rebuild schedules separately if volume or cost changes affect stock and payment dates. Consolidate multi-channel cash month by month and remove duplicated fixed costs. Intramonth needs can exceed month-end estimates.
+By default cash follows sales. Use opening_inventory for prepaid inventory at cost, cash_locked and cash_released for twelve nonnegative monthly increments and releases of working capital. Example: prepay 100 items at 18 each. Set opening_inventory to 1800, include 18 in per-unit costs, omit the inventory from startup and release 18 for each of those items as sold. Reconcile timing against cash terms. Manual schedules stay fixed in stress cases. The prepaid_cost_per_unit option releases an advance as units are sold. Rebuild schedules separately if volume or cost changes affect stock and payment dates. Consolidate multi-channel cash month by month and remove duplicated fixed costs. Intramonth needs can exceed month-end estimates.
 
 Run `python3 -B "$S/unit_economics.py" "$D/numbers.json"`. Use --json for data, --price 55 or --volume 0.8 for overrides. Check contribution, planned margin, break-even, year-one results, funding, payback and three downside scenarios. Payback is the first month whose cumulative net cash remains nonnegative through month twelve. If there is no upfront cost, explain the metric. Quantify possible improvements by rerunning.
 

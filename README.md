@@ -1,16 +1,35 @@
 # Founder Kit
 
-[Русская версия](README.ru.md) · [Plugin ZIP](downloads/founder-kit-1.0.0.zip) · [Example inputs](examples/) · [MIT](LICENSE)
+[Русская версия](README.ru.md) · [Plugin ZIP](downloads/founder-kit-2.0.0.zip) · [Example inputs](examples/) · [MIT](LICENSE)
 
 **Should you commit to the first production run?** Founder helps you check how much cash you need, what buyers might reject and what evidence would justify the next expense. One bilingual skill for ChatGPT and Codex covers eleven business tasks and five specialist reviews.
 
 > **Example decision** · A fictional desk organizer earns $25 per sale. Prepaying for 800 units and tooling costs $19,400. The available $16,000 leaves a $3,400 shortfall before the first sale. Negotiate a smaller prepayment or secure the difference before ordering.
 
+[Open the calculator](https://eliew-tech.github.io/founder-kit/) · [Offline calculator](downloads/founder-calculator.html) · [Releases](https://github.com/ElieW-tech/founder-kit/releases/latest)
+
+## First calculation in ten questions
+
+> @founder init I want to launch a subscription. Ask one question at a time, then show when cash runs out and what changes if acquisition costs rise.
+
+Start without files. Try four examples for a [physical product](examples/product/numbers.json), [subscription](examples/saas/numbers.json), [agency](examples/agency/numbers.json) or [marketplace](examples/marketplace/numbers.json). The interview takes your own inputs. In the browser, start from an example and save numbers.json. Paste four numbers per row to estimate price thresholds.
+
+[![First-batch calculator showing a $3,400 funding gap](media/calculator.png)](https://eliew-tech.github.io/founder-kit/)
+
+## What's in 2.0.0
+
+- Model acquisition cost, monthly churn, LTV, defects, refunds, channel fees, payment processing and user-entered tax rates. Simplified tax scenarios do not replace a tax calculation.
+- Monte Carlo reports the share of simulated funding gaps under stated assumptions. Sensitivity ranks changes by break-even volume. Adding one percentage point of conversion holds traffic and spend fixed.
+- The standalone HTML report plots cash balances, the annual ledger and four price curves where answers are available. The preview uses fictional marketplace inputs.
+- [Management modes](skills/founder/references/operator.en.md) include audit, portfolio, investor, funding, red-team, tracker and export. Auditing, investor memos, funding reviews and pre-mortems run in conversation. Comparison, variance analysis and exports also have command-line tools.
+
+![Marketplace report excerpt](media/preview.png)
+
 ## Get started
 
 Choose one installation route. Review the [instructions](skills/founder/SKILL.md) and [Python files](skills/founder/scripts/) first.
 
-**ChatGPT on the web** · Open the [plugin file](downloads/founder-kit-1.0.0.zip) and select **Download raw file** on GitHub. In ChatGPT open **Plugins → Add ZIP file** and select the downloaded file without extracting it. If prompted, review and enable the plugin. Type `@` and select Founder. Availability depends on the account, workspace and upload permissions. The whole project archive contains development files and is unsuitable for plugin import. See [OpenAI’s plugin guide](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt).
+**ChatGPT on the web** · Open the [plugin file](downloads/founder-kit-2.0.0.zip) and select **Download raw file** on GitHub. In ChatGPT open **Plugins → Add ZIP file** and select the downloaded file without extracting it. If prompted, review and enable the plugin. Type `@` and select Founder. Availability depends on the account, workspace and upload permissions. The whole project archive contains development files and is unsuitable for plugin import. See [OpenAI’s plugin guide](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt).
 
 **Codex CLI or IDE** · Download and extract the plugin ZIP. Copy the entire `skills/founder` folder to `~/.agents/skills/founder` for your account or `.agents/skills/founder` inside one project. Check for an existing folder before copying. The final file path must end in `founder/SKILL.md`. In Codex select `$founder` or use `/skills`. See [skill locations](https://learn.chatgpt.com/docs/build-skills).
 
@@ -68,3 +87,40 @@ See the [data guide](skills/founder/references/tools.en.md) for answering, check
 - Check dates, taxes, regulatory requirements and rights with qualified local specialists. Cash calculations use opening and month-end balances. Verify payment dates and inventory assumptions separately. Plan checks rely on declared inputs.
 - After editing the plugin, rebuild the included archive with `python3 tools/package.py` and rerun the tests. Installed ZIP copies require a fresh import to receive updates.
 - Inspired by [Jake Schincariol’s Founder Skill](https://github.com/Jakeschincariol/founder-skill). This independent bilingual implementation adds specialist reviews and working-capital checks. No affiliation with OpenAI, the original project or authors whose frameworks are discussed. Distributed under the [MIT license](LICENSE).
+
+## Local calculations and export
+
+Run from the repository root. Set `export FOUNDER_LANG=ru` for Russian. On Windows replace $S with the scripts path.
+
+```sh
+S=skills/founder/scripts
+python3 "$S/interview.py" --out ../numbers.json
+python3 "$S/unit_economics.py" examples/marketplace/numbers.json --sensitivity --monte-carlo 1000 --seed 7
+python3 "$S/report.py" examples/marketplace/numbers.json --risk --survey examples/survey.csv --out ../report.html
+python3 "$S/management.py" tracker examples/product/numbers.json --actuals examples/actuals.csv
+python3 "$S/management.py" portfolio examples/product/numbers.json examples/agency/numbers.json
+```
+
+[Model assumptions](skills/founder/references/v2.md) · [Input schema](skills/founder/scripts/numbers.schema.json). For ledger exports install `python -m pip install -r requirements-export.txt` in a virtual environment. Run `python skills/founder/scripts/management.py export examples/product/numbers.json --out ../ledger.xlsx`. Use .docx or .pdf to change format. For PDF pass --font with a local Unicode TTF. HTML, JSON and text calculations work without these packages.
+
+## Local MCP server
+
+For an MCP client with local stdio, create a Python 3.11+ environment with `python3 -m venv .venv`. Install the SDK with `.venv/bin/python -m pip install -r requirements-mcp.txt`. Replace both absolute paths. Windows uses .venv/Scripts/python.exe. Configuration varies by client. Run the server on your own machine and review the host's data policy before sharing sensitive inputs.
+
+```json
+{
+  "mcpServers": {
+    "founder": {
+      "command": "/absolute/path/to/.venv/bin/python",
+      "args": ["/absolute/path/to/founder-kit/skills/founder/scripts/mcp_server.py"],
+      "env": {"FOUNDER_LANG": "en"}
+    }
+  }
+}
+```
+
+Run `.venv/bin/python tests/mcp_smoke.py` to call all six tools. The protocol was tested locally. Verify support for individual editors separately.
+
+## Build
+
+Every main push checks tests, bilingual README structure, commands and links, archive consistency, examples and the browser. Human review still matters for translation quality. For a new version change plugin.json and links, update the release notes and run `python3 tools/web_data.py`, `python3 tools/offline.py` and `python3 tools/package.py`. A new version publishes after checks pass. Existing releases are preserved. The gh-pages branch contains only the static files from docs.

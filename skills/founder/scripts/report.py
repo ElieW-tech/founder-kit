@@ -4,7 +4,7 @@ from html import escape
 from pathlib import Path
 
 from finance import analyse, sensitivity, simulate
-from language import tr, RUSSIAN
+from language import tr
 from unit_economics import fmt
 from validation import read_numbers
 from van_westendorp import calculate
@@ -97,7 +97,7 @@ def render(data, price_data=None, risk=None):
                      [[r["lever"],fmt(r["breakeven"]),fmt(r["profit_delta"]),", ".join(r["flags"])] for r in sensitivity(data)]))
     out.append("</section><section><h2>"+tr("Year one","Первый год")+"</h2>")
     out.append(table(tr(["Month","Units","Revenue","Taxes","Profit","Cash flow","Balance"],["Месяц","Объём","Выручка","Налоги","Прибыль","Поток","Остаток"]),
-                     [[m["month"],fmt(m["units"]),fmt(m["revenue"]),fmt(m["turnover_tax"]+m["profit_tax"]),fmt(m["profit"]),fmt(m["cash_flow"]),fmt(m["balance"]+budget)] for m in b["months"]]))
+                     [[m["month"],fmt(m["units"]),fmt(m["revenue"]),fmt(m["turnover_tax"]+m["profit_tax"]),fmt(m["profit"]),fmt(m["cash_flow"]),fmt(float(m["balance"])+float(budget))] for m in b["months"]]))
     out.append("</section></main></html>")
     return "".join(out)
 

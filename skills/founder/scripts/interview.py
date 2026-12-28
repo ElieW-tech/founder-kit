@@ -47,6 +47,11 @@ def choose(text):
     return MODELS[int(text)-1]
 
 
+def subscription_volume(text):
+    count,limit=numbers(text,"00")
+    return count,30,limit
+
+
 def interview():
     model=prompt(1,"What do you sell? 1 Goods · 2 Subscriptions · 3 Services · 4 Marketplace",
                  "Что продаёте? 1 Товар · 2 Подписка · 3 Услуги · 4 Маркетплейс",choose)
@@ -65,7 +70,7 @@ def interview():
         else "Orders per month, selling days and maximum orders per day?",
         "Новых подписчиков в месяц и максимум активных подписчиков? Два числа." if saas
         else "Заказов за месяц, торговых дней и максимум заказов за день?",
-        lambda text: numbers(text,"0d0") if not saas else (numbers(text,"00")[0],30,numbers(text,"00")[1]))
+        lambda text: numbers(text,"0d0") if not saas else subscription_volume(text))
     cac=prompt(7,"Acquisition cost per new customer? For one-off sales use cost per order.",
         "Сколько стоит привлечь нового клиента? Для разовых продаж укажите на заказ.",
         lambda text:numbers(text,"0")[0])

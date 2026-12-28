@@ -42,6 +42,21 @@ const {chromium}=require("playwright-core");
    await page.goto(pathToFileURL("/tmp/founder-report.html").href);
    assert.equal(await page.locator("svg").count(),2);
    await page.screenshot({path:"/tmp/preview.png"});
+   await page.goto(pathToFileURL(resolve("downloads/founder-calculator.html")).href);
+   await page.waitForSelector("#graph circle",{timeout:5000});
+   assert.match(await page.innerText("#verdict"),/3,400/);
+   await page.click("#language");
+   assert.match(await page.innerText("#verdict"),/Не хватает/);
    assert.deepEqual(errors,[]);
+   if(process.env.CHECK_PAGES==="1"){
+     const live=await browser.newPage({locale:"en-US"});
+     const response=await live.goto("https://eliew-tech.github.io/founder-kit/");
+     assert.equal(response.status(),200);
+     await live.waitForSelector("#graph circle",{timeout:12000});
+     assert.match(await live.innerText("#verdict"),/3,400/);
+     await live.click("#language");
+     assert.match(await live.innerText("#verdict"),/Не хватает/);
+     console.log("Live Pages checked in English and Russian");
+   }
  } finally {await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

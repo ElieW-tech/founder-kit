@@ -31,7 +31,7 @@ def fmt(v):
 def report(rows):
     b=rows[tr('Base', "База")]
     out=[tr(f"## Unit economics · {b['currency']} · {b['unit']}", f"## Экономика · {b['currency']} · {b['unit']}"),"",
-         tr(f"Price {fmt(b['price'])}, variable expenses {fmt(b['variable'])}, contribution {fmt(b['contribution'])} ({fmt(b['contribution_pct'])}%).", f"Цена {fmt(b['price'])}, переменные расходы {fmt(b['variable'])}, вклад {fmt(b['contribution'])} ({fmt(b['contribution_pct'])}%)."),
+         tr(f"Price {fmt(b['price'])}, retained revenue {fmt(b['retained_revenue_unit'])}, variable expenses {fmt(b['variable'])}, contribution {fmt(b['contribution'])} ({fmt(b['contribution_pct'])}%).", f"Цена {fmt(b['price'])}, выручка после возвратов {fmt(b['retained_revenue_unit'])}, переменные расходы {fmt(b['variable'])}, вклад {fmt(b['contribution'])} ({fmt(b['contribution_pct'])}%)."),
          tr(f"Monthly fixed costs {fmt(b['fixed'])}. One-time expenses {fmt(b['startup'])}.", f"Постоянные расходы за месяц {fmt(b['fixed'])}. Разовые расходы {fmt(b['startup'])}."),
          tr(f"Break-even per month / day — {fmt(b['breakeven_month'])} / {fmt(b['breakeven_day'])}. Modeled margin at plan {fmt(b['margin_at_plan_pct'])}%.", f"Безубыточность за месяц / день — {fmt(b['breakeven_month'])} / {fmt(b['breakeven_day'])}. Расчётная маржа при плане {fmt(b['margin_at_plan_pct'])}%."),
          tr(f"Annual revenue {fmt(b['year_revenue'])}. Year-end cumulative balance {fmt(b['end_balance'])}.", f"Годовая выручка {fmt(b['year_revenue'])}. Остаток после возврата стартовых вложений {fmt(b['end_balance'])}."),
