@@ -1,0 +1,4 @@
+interface:
+  display_name: "Founder"
+  short_description: "Business and launch review · Проверка бизнес-идеи"
+  default_prompt: "Use $founder to test whether my first production run fits my budget."
