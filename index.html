@@ -4,23 +4,66 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src https://www.cbr-xml-daily.ru; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Founder Kit · Launch calculator</title>
-<link rel="stylesheet" href="style.css">
-<script defer src="presets.js"></script><script defer src="engine.js"></script><script defer src="app.js"></script>
+<link rel="stylesheet" href="style.css?v=2.1.0">
+<script defer src="presets.js?v=2.1.0"></script><script defer src="engine.js?v=2.1.0"></script><script defer src="report.js?v=2.1.0"></script><script defer src="app.js?v=2.1.0"></script>
 </head>
 <body>
-<header><div class="wrap"><div class="brand"><b>F</b> Founder Kit <small>2.0</small></div><nav><button id="language" type="button">RU</button><a href="https://github.com/ElieW-tech/founder-kit" target="_blank" rel="noopener">GitHub ↗</a></nav></div></header>
+<header><div class="wrap row">
+<div class="brand"><b aria-hidden="true"><i></i><i></i><i></i></b>Founder Kit</div>
+<nav><button id="projects"></button><button id="language"></button><button class="primary" id="new"></button></nav>
+</div></header>
 <main class="wrap">
-<div class="intro"><div><div class="kicker" data-i="lab"></div><h1 data-i="title"></h1><p data-i="subtitle"></p></div><a class="primary" data-i="download" href="https://github.com/ElieW-tech/founder-kit/releases/download/v2.0.0/founder-kit-2.0.0.zip"></a></div>
-<div class="tabs" id="models"></div>
+<section class="intro row">
+<div><div class="eyebrow" id="kind"></div><h1 id="heading"></h1><p id="desc"></p></div>
+<div class="row actions"><button id="edit"></button><button id="save"></button><button class="primary" id="pdf"></button></div>
+</section>
+<div id="models" class="models"></div>
 <div class="layout">
-<section class="box inputs"><div class="row"><h2 data-i="inputs"></h2><button id="reset" data-i="reset"></button></div><div id="form"></div><details id="details"><summary data-i="more"></summary><div id="extra"></div></details><p id="invalid" role="alert"></p><button class="save" id="json" data-i="save"></button></section>
-<div class="right">
-<section class="hero"><div class="kicker" data-i="result"></div><h2 id="verdict" aria-live="polite"></h2><div id="metrics"></div></section>
-<section class="box plot"><div class="row"><h2 data-i="cash"></h2><small id="currency"></small></div><div id="graph"></div><p id="caption"></p></section>
-<section class="box more"><h2 data-i="notes"></h2><p data-i="method"></p><p id="type"></p></section>
-</div></div>
-<section class="box research"><div><div class="kicker">VAN WESTENDORP</div><h2 data-i="survey"></h2><p data-i="help"></p><textarea spellcheck="false" maxlength="60000" id="answers" aria-label="CSV"></textarea><div class="row"><button id="demo" data-i="demo"></button><button id="clear" data-i="clear"></button></div></div><div><p id="counts" aria-live="polite"></p><div id="priceGraph"></div><div id="points"></div><p data-i="caveat"></p></div></section>
-<footer><span data-i="privacy"></span><button id="print" data-i="print"></button></footer>
-</main></body></html>
+<section class="card inputs">
+<div class="row"><h2 id="inputTitle"></h2><button id="reset" class="link"></button></div>
+<p id="inputInfo"></p>
+<label id="nameLabel" for="name"></label><input id="name" maxlength="120" required>
+<div id="form"></div><p id="paceHint"></p>
+<details id="details"><summary id="extraLabel"></summary><div id="extra"></div></details>
+<details><summary id="noteLabel"></summary><textarea id="notes" maxlength="50000" rows="4"></textarea><small id="noteHelp"></small></details>
+<div class="stack"><button id="backup"></button><button id="json"></button><button id="import"></button></div>
+<input hidden type="file" id="file" accept=".json,application/json">
+</section>
+<section class="results">
+<div class="row bar"><div id="tabs"></div><div class="row fx"><div id="switch"></div><button id="refresh">↻</button></div></div>
+<div id="fxInfo" hidden><span id="rateText"></span> <a href="https://www.cbr-xml-daily.ru/" target="_blank" rel="noopener">CBR-XML-Daily</a> <button id="back" class="link"></button></div>
+<div id="invalid" role="alert"></div>
+<div id="scenarioFlag" hidden><button id="base"></button></div>
+<div id="output">
+<section id="overview">
+<div class="hero"><div class="row"><div class="eyebrow" id="result"></div><small id="currency"></small></div>
+<h2 id="verdict" aria-live="polite"></h2>
+<div id="metrics"></div></div>
+<div class="card plot"><div class="row"><h2 id="graphTitle"></h2><button id="toggle"></button></div>
+<div id="graph"></div><p id="caption"></p></div>
+<div class="card"><h2 id="summary"></h2><div id="stats"></div><p id="type"></p></div>
+</section>
+<section class="card" id="ledger" hidden></section>
+<section class="card" id="scenarios" hidden></section>
+<section class="card" id="risk" hidden></section>
+</div>
+<section id="survey" class="card" hidden>
+<div class="eyebrow">Van Westendorp · USD</div><h2 data-i="survey"></h2><p data-i="help"></p>
+<textarea spellcheck="false" rows="6" maxlength="60000" id="answers" aria-label="CSV"></textarea>
+<div class="row"><button id="demo"></button><button id="clear"></button></div>
+<p id="counts" aria-live="polite"></p><div id="priceGraph"></div><div id="points"></div><p data-i="caveat"></p>
+</section>
+<p id="method"></p>
+</section>
+</div>
+<footer>
+<div class="row"><strong>Founder Kit</strong><a id="mac" href="https://raw.githubusercontent.com/ElieW-tech/founder-kit/main/downloads/Founder-Kit-latest.dmg"></a><a id="plugin" href="https://raw.githubusercontent.com/ElieW-tech/founder-kit/main/downloads/founder-kit-2.1.0.zip"></a><a href="https://github.com/ElieW-tech/founder-kit" target="_blank" rel="noopener">GitHub ↗</a><button class="link" id="print"></button></div>
+<p id="privacy"></p>
+</footer>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="row"><h2 id="dialogTitle"></h2><button id="cancel">×</button></div><div id="dialogBody"></div></dialog>
+<div id="status" role="status" hidden></div>
+<div id="tip" role="tooltip" hidden></div>
+</body></html>
