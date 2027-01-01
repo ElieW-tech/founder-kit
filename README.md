@@ -1,12 +1,28 @@
 # Founder Kit
 
-[Русская версия](README.ru.md) · [Plugin ZIP](downloads/founder-kit-2.0.0.zip) · [Example inputs](examples/) · [MIT](LICENSE)
+[Русская версия](README.ru.md) · [Plugin ZIP](downloads/founder-kit-2.0.0.zip) · [Example inputs](examples/) · [Mac app · DMG](https://raw.githubusercontent.com/ElieW-tech/founder-kit/main/downloads/Founder-Kit-latest.dmg) · [MIT](LICENSE)
 
 **Should you commit to the first production run?** Founder helps you check how much cash you need, what buyers might reject and what evidence would justify the next expense. One bilingual skill for ChatGPT and Codex covers eleven business tasks and five specialist reviews.
 
 > **Example decision** · A fictional desk organizer earns $25 per sale. Prepaying for 800 units and tooling costs $19,400. The available $16,000 leaves a $3,400 shortfall before the first sale. Negotiate a smaller prepayment or secure the difference before ordering.
 
 [Open the calculator](https://eliew-tech.github.io/founder-kit/) · [Offline calculator](downloads/founder-calculator.html) · [Releases](https://github.com/ElieW-tech/founder-kit/releases/latest)
+
+## Founder Kit for Mac
+
+**[Download the latest DMG](https://raw.githubusercontent.com/ElieW-tech/founder-kit/main/downloads/Founder-Kit-latest.dmg)** · [Version 0.2.0](downloads/Founder-Kit-0.2.0.dmg) · [SHA-256](downloads/Founder-Kit-0.2.0.dmg.sha256)
+
+For macOS 14 or later on Apple Silicon and Intel. Pick product sales, subscriptions, client services or marketplace sales. Explore a 12-month forecast with English or Russian tooltips and PDF reports. The Mac app has its own version number, independent of the skill.
+
+Open the DMG and drag **Founder Kit** to **Applications**. Alternatively, quit Founder Kit, review the [installer](install-mac.sh) and run this in Terminal.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/ElieW-tech/founder-kit/main/install-mac.sh | /bin/bash
+```
+
+The command checks the DMG’s SHA-256 and the app’s local signature, then installs it in `~/Applications` without sudo. It keeps a backup when updating 0.1.0 in that folder. A copy in `/Applications` stays untouched. Run `open "$HOME/Applications/Founder Kit.app"` to open the per-user copy.
+
+This build is signed locally without Apple Developer ID or notarization. macOS may block it. Check the source and checksum before opening it. No Xcode or local project files are required.
 
 ## First calculation in ten questions
 

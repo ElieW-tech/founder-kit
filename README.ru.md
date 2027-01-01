@@ -1,12 +1,28 @@
 # Founder Kit
 
-[English](README.md) · [Установочный ZIP](downloads/founder-kit-2.0.0.zip) · [Примеры](examples/) · [MIT](LICENSE)
+[English](README.md) · [Установочный ZIP](downloads/founder-kit-2.0.0.zip) · [Примеры](examples/) · [Для Mac · DMG](https://raw.githubusercontent.com/ElieW-tech/founder-kit/main/downloads/Founder-Kit-latest.dmg) · [MIT](LICENSE)
 
 **Стоит ли оплачивать первую партию?** Founder помогает рассчитать, сколько денег потребуется до первых продаж, понять возможные причины отказа покупателей и выбрать проверку перед следующими расходами. Один навык для ChatGPT и Codex работает на русском и английском языках.
 
 > **Пример решения** · Вымышленный органайзер приносит 25 долларов с продажи до постоянных расходов. Предоплата за 800 штук и оснастку составляет 19 400 долларов. При бюджете 16 000 долларов до первой продажи не хватает 3 400. До заказа стоит договориться о меньшей предоплате или найти недостающую сумму.
 
 [Открыть калькулятор](https://eliew-tech.github.io/founder-kit/) · [Калькулятор без сети](downloads/founder-calculator.html) · [Релизы](https://github.com/ElieW-tech/founder-kit/releases/latest)
+
+## Founder Kit для Mac
+
+**[Скачать последнюю версию DMG](https://raw.githubusercontent.com/ElieW-tech/founder-kit/main/downloads/Founder-Kit-latest.dmg)** · [Версия 0.2.0](downloads/Founder-Kit-0.2.0.dmg) · [SHA-256](downloads/Founder-Kit-0.2.0.dmg.sha256)
+
+Для macOS 14 и новее на Apple Silicon и Intel. Выберите продажу товаров, подписку, услуги на заказ или продажи на маркетплейсе. Посмотрите прогноз на 12 месяцев. Подсказки и отчёты PDF доступны на русском и английском. У приложения для Mac своя нумерация версий, независимая от навыка.
+
+Откройте DMG и перетащите **Founder Kit** в «Программы». Для установки через Терминал закройте Founder Kit, проверьте [код установщика](install-mac.sh) и выполните команду.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/ElieW-tech/founder-kit/main/install-mac.sh | /bin/bash
+```
+
+Установщик проверит SHA-256 образа и локальную подпись приложения, затем поместит его в `~/Applications` без sudo. При обновлении версии 0.1.0 в этой папке сохранится резервная копия. Приложение в общей папке `/Applications` останется без изменений. Для запуска новой копии выполните `open "$HOME/Applications/Founder Kit.app"`.
+
+У сборки локальная подпись без Apple Developer ID и нотарификации. macOS может заблокировать запуск. Перед открытием проверьте источник и контрольную сумму. Для установки не нужны Xcode и исходники на компьютере.
 
 ## Первый расчёт за десять вопросов
 
