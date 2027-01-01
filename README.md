@@ -1,12 +1,20 @@
 # Founder Kit
 
-[Русская версия](README.ru.md) · [Plugin ZIP](downloads/founder-kit-2.0.0.zip) · [Example inputs](examples/) · [Mac app · DMG](https://raw.githubusercontent.com/ElieW-tech/founder-kit/main/downloads/Founder-Kit-latest.dmg) · [MIT](LICENSE)
+[Русская версия](README.ru.md) · [Plugin ZIP](downloads/founder-kit-2.1.0.zip) · [Example inputs](examples/) · [Mac app · DMG](https://raw.githubusercontent.com/ElieW-tech/founder-kit/main/downloads/Founder-Kit-latest.dmg) · [MIT](LICENSE)
 
 **Should you commit to the first production run?** Founder helps you check how much cash you need, what buyers might reject and what evidence would justify the next expense. One bilingual skill for ChatGPT and Codex covers eleven business tasks and five specialist reviews.
 
 > **Example decision** · A fictional desk organizer earns $25 per sale. Prepaying for 800 units and tooling costs $19,400. The available $16,000 leaves a $3,400 shortfall before the first sale. Negotiate a smaller prepayment or secure the difference before ordering.
 
 [Open the calculator](https://eliew-tech.github.io/founder-kit/) · [Offline calculator](downloads/founder-calculator.html) · [Releases](https://github.com/ElieW-tech/founder-kit/releases/latest)
+
+## Use the browser and Mac together
+
+Choose a business model and enter your own prices or open an example. Hover over a control or focus it for help in English or Russian. Compare four scenarios, review monthly cash flow, run 1,000 launch simulations and download a three-page PDF. The PDF uses page images. Use the print view for text.
+
+**Save** keeps a project in this browser. Export **Project JSON** to transfer a project with notes to Mac or another browser. There is no automatic sync. Use **numbers.json** to share inputs with the Founder skill without notes. Browser import combines cost lines and supports a constant plan in USD or RUB. Keep your original file for monthly schedules and detailed costs.
+
+Currency conversion fetches a dated Bank of Russia rate from [CBR-XML-Daily](https://www.cbr-xml-daily.ru/) without sending your project. It changes the displayed results and PDF only. Without a connection use the input currency.
 
 ## Founder Kit for Mac
 
@@ -32,7 +40,7 @@ Start without files. Try four examples for a [physical product](examples/product
 
 [![First-batch calculator showing a $3,400 funding gap](media/calculator.png)](https://eliew-tech.github.io/founder-kit/)
 
-## What's in 2.0.0
+## What's in 2.1.0
 
 - Model acquisition cost, monthly churn, LTV, defects, refunds, channel fees, payment processing and user-entered tax rates. Simplified tax scenarios do not replace a tax calculation.
 - Monte Carlo reports the share of simulated funding gaps under stated assumptions. Sensitivity ranks changes by break-even volume. Adding one percentage point of conversion holds traffic and spend fixed.
@@ -45,7 +53,7 @@ Start without files. Try four examples for a [physical product](examples/product
 
 Choose one installation route. Review the [instructions](skills/founder/SKILL.md) and [Python files](skills/founder/scripts/) first.
 
-**ChatGPT on the web** · Open the [plugin file](downloads/founder-kit-2.0.0.zip) and select **Download raw file** on GitHub. In ChatGPT open **Plugins → Add ZIP file** and select the downloaded file without extracting it. If prompted, review and enable the plugin. Type `@` and select Founder. Availability depends on the account, workspace and upload permissions. The whole project archive contains development files and is unsuitable for plugin import. See [OpenAI’s plugin guide](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt).
+**ChatGPT on the web** · Open the [plugin file](downloads/founder-kit-2.1.0.zip) and select **Download raw file** on GitHub. In ChatGPT open **Plugins → Add ZIP file** and select the downloaded file without extracting it. If prompted, review and enable the plugin. Type `@` and select Founder. Availability depends on the account, workspace and upload permissions. The whole project archive contains development files and is unsuitable for plugin import. See [OpenAI’s plugin guide](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt).
 
 **Codex CLI or IDE** · Download and extract the plugin ZIP. Copy the entire `skills/founder` folder to `~/.agents/skills/founder` for your account or `.agents/skills/founder` inside one project. Check for an existing folder before copying. The final file path must end in `founder/SKILL.md`. In Codex select `$founder` or use `/skills`. See [skill locations](https://learn.chatgpt.com/docs/build-skills).
 

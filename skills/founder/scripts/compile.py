@@ -1,7 +1,7 @@
 """Собрать доступные разделы одного проекта. Вывод Markdown в stdout."""
 from language import tr, RUSSIAN
 import argparse
-from decimal import Decimal
+from validation import read_numbers
 import json
 from pathlib import Path
 from unit_economics import scenarios,report
@@ -31,7 +31,7 @@ def compile_plan(d):
     issues=[]
     calc=""
     if (d/"numbers.json").exists():
-        s=json.loads((d/"numbers.json").read_text(encoding="utf-8"),parse_float=Decimal)
+        s=read_numbers(d/"numbers.json")
         if s["project"]!=project:
             raise ValueError(tr('Financial data belong to another project', "Финансы другого проекта"))
         rows=scenarios(s)

@@ -85,9 +85,50 @@ def validate(data):
     return check(data, SCHEMA)
 
 
+# Only financial inputs cross the project boundary. In particular, omit notes.
+PROJECT_FIELDS = dict(price="price", days="days_per_month", pace="plan_per_day",
+    capacity="capacity_per_day", budget="budget", inventory="opening_inventory",
+    prepaid="prepaid_cost_per_unit", fee="fee_pct", acquiring="acquiring_pct",
+    turnoverTax="turnover_tax_pct", profitTax="profit_tax_pct", returns="return_pct",
+    returnCost="return_cost", defect="defect_pct", cac="cac", churn="churn_pct",
+    accounts="initial_customers")
+PROJECT_COSTS = dict(direct="variable", fixed="fixed_monthly", startup="startup")
+
+
+def normalize(data):
+    """Accept numbers.json or a single Mac/web project archive (v1)."""
+    if not isinstance(data, dict) or not ({"projects", "version"} & data.keys()):
+        return validate(data)
+    items = data.get("projects")
+    if (type(data.get("version")) is not int or data["version"] != 1 or
+            not isinstance(items, list) or len(items) != 1 or not isinstance(items[0], dict)):
+        raise ValueError(tr("Export one project in version 1 format", "Выгрузите один проект в формате версии 1"))
+    p = items[0]
+    if (p.get("model") not in MODELS or p.get("currency") not in ("USD", "RUB") or
+            not isinstance(p.get("name"), str) or len(p["name"]) > 120 or
+            not isinstance(p.get("notes"), str) or len(p["notes"]) > 50000):
+        raise ValueError(tr("Check project details", "Проверьте данные проекта"))
+    n = dict(project=p["name"], currency=p["currency"], model=p["model"],
+             unit=dict(product="item", agency="project", saas="subscriber-month",
+                       marketplace="shipment")[p["model"]])
+    for key, field in {**PROJECT_FIELDS, **PROJECT_COSTS}.items():
+        value = check(p.get(key), {**AMOUNT, "maximum": 1e12}, "project."+key)
+        if field.endswith("_pct") and Decimal(str(value)) > Decimal("99.99"):
+            raise ValueError(key + " ≤ 99.99")
+        if key in PROJECT_COSTS:
+            n[field] = [{"label": key, "cost": value}]
+        elif key not in ("churn", "accounts") or p["model"] == "saas":
+            n[field] = value
+    if p["prepaid"] > p["direct"]:
+        raise ValueError("prepaid ≤ direct")
+    validate(n)
+    n["days_per_month"] = int(n["days_per_month"])
+    return n
+
+
 def read_numbers(path):
     try:
-        return validate(json.loads(path.read_text(encoding="utf-8-sig"), parse_float=Decimal))
+        return normalize(json.loads(path.read_text(encoding="utf-8-sig"), parse_float=Decimal))
     except json.JSONDecodeError as error:
         raise ValueError(tr("Invalid JSON, line ", "Ошибка JSON в строке ") + str(error.lineno)) from error
 

@@ -1,7 +1,6 @@
 """Expected quantities, decimal money, 12 monthly periods and a launch-delay checkpoint."""
 from decimal import Decimal as D, ROUND_CEILING
 import math
-import random
 
 from language import tr
 from validation import validate
@@ -79,7 +78,8 @@ def analyse(s, price=None, volume=1, factor=1, *, delay_days=0):
         low = min(low,balance)
         months.append(dict(month=i+1, units=units, new=new, revenue=revenue, variable=variable,
                            fixed=fixed, turnover_tax=turnover, profit_tax=profit_tax, operating=operating,
-                           profit=net, cash_flow=flow, balance=balance))
+                           profit=net, cash_flow=flow, balance=balance,
+                           cash_on_hand=balance+val("budget") if "budget" in s else None))
     pay = next((i+1 for i in range(12) if min(m["balance"] for m in months[i:]) >= 0), None)
     be = ceil(fixed/margin) if margin>0 else None
     profit = sum(m["profit"] for m in months)
@@ -114,6 +114,8 @@ def analyse(s, price=None, volume=1, factor=1, *, delay_days=0):
                 year_tax=sum(m["profit_tax"]+m["turnover_tax"] for m in months),
                 net_margin_pct=100*profit/revenue if revenue else None,
                 cash_needed=-low, shortfall=max(D(0),-low-val("budget")) if "budget" in s else None,
+                starting_cash=val("budget")-initial-val("opening_inventory") if "budget" in s else None,
+                year_end_cash=months[-1]["cash_on_hand"],
                 payback_month=pay, end_balance=balance, months=months, flags=flags,
                 cac=cac, ltv=ltv, ltv_cac=ltv/cac if ltv is not None and cac else None)
 
@@ -162,12 +164,19 @@ def simulate(s, runs=1000, seed=7, *, cac_spread=30, delay=(14,28), returns=None
     returns,defects = bounds("return_pct",returns),bounds("defect_pct",defects)
     if not 0<=delay[0]<=delay[1]<=365:
         raise ValueError(tr("Check delay range in days","Проверьте диапазон задержки в днях"))
-    rng = random.Random(seed)
+    # Same draw order and generator as the browser and Mac app.
+    state = seed % 2147483647 or 1
+    def uniform(lo, hi):
+        nonlocal state
+        state = state * 48271 % 2147483647
+        return lo + (hi-lo) * (state / 2147483647)
+    def rate(pair):
+        return uniform(*pair) if pair[1] else 0
     cash, gaps = [], 0
     for _ in range(runs):
-        cac=float(s.get("cac",0))*rng.uniform(1-cac_spread/100,1+cac_spread/100)
-        draw=dict(s,cac=cac,return_pct=rng.uniform(*returns),defect_pct=rng.uniform(*defects))
-        b=analyse(draw,delay_days=rng.randint(*delay))
+        cac=float(s.get("cac",0))*uniform(1-cac_spread/100,1+cac_spread/100)
+        draw=dict(s,cac=cac,return_pct=rate(returns),defect_pct=rate(defects))
+        b=analyse(draw,delay_days=int(uniform(delay[0],delay[1]+1)))
         cash.append(b["cash_needed"])
         gaps+=int(b["shortfall"]>0)
     cash.sort()

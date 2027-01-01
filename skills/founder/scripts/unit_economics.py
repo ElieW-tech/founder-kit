@@ -47,6 +47,10 @@ def report(rows):
     out += ["", tr("Modeled taxes · ", "Расчётные налоги · ")+fmt(b["year_tax"]),
             tr("Year margin · ", "Маржа за год · ")+fmt(b["net_margin_pct"])+"%",
             tr("Budget shortfall · ", "Дефицит бюджета · ")+fmt(b["shortfall"])]
+    if b["starting_cash"] is not None:
+        out.append(tr("Cash after setup and stock / year-end cash (including budget) · ",
+                      "Остаток после запуска и закупки / на конец года с учётом бюджета · ")+
+                   fmt(b["starting_cash"])+" / "+fmt(b["year_end_cash"]))
     if b["model"]=="saas":
         out.extend(["",tr("Break-even in active accounts at steady state. Plan margin uses month 12 active accounts.",
                          "Порог в активных подписчиках при стабильной базе. Маржа при плане рассчитана по активной базе месяца 12."),

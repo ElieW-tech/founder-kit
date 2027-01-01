@@ -9,7 +9,7 @@ S=R/"skills/founder"
 version=json.loads((R/"plugin.json").read_text(encoding="utf-8"))["version"]
 en,ru=[(R/k).read_text(encoding="utf-8") for k in ("README.md","README.ru.md")]
 assert (R/"docs/presets.js").read_text(encoding="utf-8")==bundle()
-assert "/v"+version+"/founder-kit-"+version+".zip" in (R/"docs/index.html").read_text(encoding="utf-8")
+assert "/main/downloads/founder-kit-"+version+".zip" in (R/"docs/index.html").read_text(encoding="utf-8")
 for text in (en,ru):
     assert "founder-kit-"+version+".zip" in text
     assert len(re.findall(r"^## ",text,re.M))==len(re.findall(r"^## ",en,re.M))

@@ -13,11 +13,11 @@ def build():
     css=(root/"style.css").read_text(encoding="utf-8")
     def digest(text):
         return "'sha256-"+base64.b64encode(hashlib.sha256(text.encode()).digest()).decode()+"'"
-    scripts="\n".join((root/f).read_text(encoding="utf-8") for f in ("presets.js","engine.js","app.js"))
+    scripts="\n".join((root/f).read_text(encoding="utf-8") for f in ("presets.js","engine.js","report.js","app.js"))
     assert "</script" not in scripts.lower()
-    csp="default-src 'none'; style-src "+digest(css)+"; script-src "+digest(scripts)+"; base-uri 'none'; form-action 'none'"
+    csp="default-src 'none'; connect-src https://www.cbr-xml-daily.ru; style-src "+digest(css)+"; script-src "+digest(scripts)+"; base-uri 'none'; form-action 'none'"
     page=re.sub('content="default-src [^"]+"','content="'+csp+'"',page)
-    page=page.replace('<link rel="stylesheet" href="style.css">','<style>'+css+'</style>')
+    page=re.sub(r'<link rel="stylesheet" href="style[.]css[^"]*">',lambda _: '<style>'+css+'</style>',page)
     page=re.sub('<script defer src="[^"]+"></script>',"",page)
     page=page.replace("</body>","<script>"+scripts+"</script></body>")
     dest=ROOT/"downloads"/"founder-calculator.html"

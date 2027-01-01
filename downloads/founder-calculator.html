@@ -4,29 +4,172 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-vWQ/7jvHdfC2aqXl5piqAN69ujwnQr/dQ4dy3P546SQ='; script-src 'sha256-5srYdDabPtR7XLVZi7Q6UdUyGr9uUz1NlFsq7RfJf28='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://www.cbr-xml-daily.ru; style-src 'sha256-9FHReZdJo/wOe3yFDd4zmOppK2iqRaMZxKbyv9P6fIY='; script-src 'sha256-bw2QOf1IdH45VCfT+lCJUzOiO99BnSHnxWprKK0jWAE='; base-uri 'none'; form-action 'none'">
 <title>Founder Kit · Launch calculator</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#f2f5f1;color:#163d36;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}.wrap{max-width:1210px;margin:auto;padding:0 30px}header{background:white;border-bottom:1px solid #dae2dc}header .wrap,.brand,nav,.intro,.row,.tabs,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}header .wrap{height:74px}.brand{font-size:21px;font-weight:720;letter-spacing:-.6px;gap:10px}.brand b{background:#13483e;color:#ccfbaf;border-radius:9px;text-align:center;width:35px;font:italic 700 26px/35px Georgia}.brand small{font-size:12px;letter-spacing:0;color:#46776a;background:#edf6ef;padding:3px 7px;border-radius:6px}a,button{color:#0b6250;text-decoration:none;font:inherit;font-weight:600;cursor:pointer}button{border:0;background:transparent;padding:5px;font-size:14px}button:hover,a:hover{text-decoration:underline}#language{border:1px solid #c2d6cd;border-radius:7px;padding:6px 12px}.intro{margin:42px 0 26px}.primary,.save{display:inline-block;border-radius:12px;padding:13px 20px;background:#145646;color:white;font-size:14px;white-space:nowrap}.kicker{font-size:11px;font-weight:800;letter-spacing:1.65px;color:#31705f}h1,h2,p{margin:0}h1{font-size:clamp(30px,4vw,48px);line-height:1.07;letter-spacing:-.045em;margin:10px 0}h2{font-size:20px;letter-spacing:-.025em}p,small{color:#4e685f}.tabs{justify-content:flex-start;gap:6px;flex-wrap:wrap;margin:0 0 16px}.tabs button{border-radius:99px;padding:9px 18px;border:1px solid #cbd9d1;color:#2b5045}.tabs [aria-pressed=true]{background:#16483d;color:white;border-color:#16483d}.layout{display:grid;grid-template-columns:minmax(315px,34%) minmax(0,1fr);gap:18px;align-items:start}.box,.hero{padding:24px 26px;border-radius:19px;border:1px solid #d9e4dd;background:white}.inputs .row{margin-bottom:15px}.inputs label{display:grid;grid-template-columns:1fr 102px;align-items:center;gap:9px;font-size:14px;margin:10px 0}input,textarea{width:100%;padding:9px;border:1px solid #c7d5cf;background:#f9fbf8;border-radius:8px;font:inherit;color:#133e33}input{text-align:right}input:invalid{border-color:#b24b20}:focus-visible{outline:3px solid #469a83;outline-offset:2px}summary{cursor:pointer;font-weight:600;margin:18px 0 10px}.save{width:100%;background:#e6f2ed;color:#13594d;margin-top:8px}#invalid{color:#a7421e}.right{display:grid;gap:16px}.hero{background:#103e35;color:#fff;border:0}.hero .kicker{color:#b8e3cf}.hero h2{font-size:clamp(24px,3vw,33px);line-height:1.2;margin:8px 0 18px;overflow-wrap:anywhere;color:#cdf9b1}.hero h2[data-gap=yes]{color:#ffcf99}#metrics,#points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}#metrics{padding-top:14px;border-top:1px solid #507369}#metrics small{color:#c6e1d7}strong{display:block;font-size:clamp(17px,1.9vw,24px);line-height:1.35;letter-spacing:-.03em;overflow-wrap:anywhere}svg{display:block;width:100%;height:auto;margin:12px 0}svg text{font:13px Arial;fill:#48675d}.box p,footer{font-size:14px}.more p,.research p{margin-top:7px}.research{margin-top:18px;display:grid;grid-template-columns:32% minmax(0,1fr);gap:34px}.research h2{margin-top:7px}textarea{font:14px/1.55 monospace;resize:vertical;height:172px;margin-top:14px}#points{grid-template-columns:repeat(4,1fr)}#points strong{font-size:18px}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:0 0 16px}.legend span:before{content:'● ';color:#167765}.legend span:nth-child(2):before{color:#bb592b}.legend span:nth-child(3):before{color:#4b60b1}.legend span:nth-child(4):before{color:#943962}footer{margin:24px 0 36px}.stale{opacity:.36}
-@media(max-width:840px){.wrap{padding:0 16px}.layout,.research{grid-template-columns:minmax(0,1fr)}.intro{display:block;margin:26px 0 20px}.intro a{margin-top:16px}.inputs label{grid-template-columns:1fr 113px}.box,.hero{padding:18px}.tabs button{padding:7px 11px}.hero{grid-row:1}.right{display:contents}.research{gap:18px}#metrics{gap:8px}#points{grid-template-columns:repeat(2,1fr)}#metrics small{display:block;font-size:12px;line-height:1.2;min-height:30px}.brand{font-size:17px}.row,nav{gap:7px}header .wrap{height:60px}nav a{font-size:13px}svg text{font-size:18px}}
-@media print{body{background:white}header,.primary,button,.tabs,.inputs,.research textarea,footer{display:none}.layout,.research{display:block}.hero,.box{break-inside:avoid}.hero *{color:#143f35!important}.hero{background:white}.research{break-before:page}}
+<style>*{box-sizing:border-box}
+:root{--ink:#152c39;--green:#066e5c;--muted:#536b73;--line:#dce5e4;--bg:#f3f6f5;--mint:#dbf5eb;--warn:#a33b1a;font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
+body,h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+.wrap{width:min(1240px,94%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+header .wrap{min-height:73px}
+.row,nav,.models,#tabs,#switch{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row{justify-content:space-between}
+.brand,.brand b{display:flex;align-items:center;gap:10px;font-weight:760;font-size:20px;letter-spacing:-.65px}
+.brand b{background:var(--ink);width:36px;height:36px;border-radius:11px;gap:3px;align-items:flex-end;justify-content:center;padding:8px}
+.brand i{width:4px;height:9px;background:#59deb5;border-radius:3px}
+.brand i+i{height:14px}.brand i:last-child{height:20px}
+button,input,textarea,select{font:inherit;color:inherit}
+button,summary,a,select{cursor:pointer}
+button,select{border:1px solid var(--line);background:white;border-radius:9px;padding:9px 14px;font-weight:600;font-size:14px;transition:background .15s,color .15s}
+button:hover,summary:hover,button[aria-pressed=true]{background:#e5f5ef;color:var(--green)}
+button:disabled{opacity:.55;cursor:default}
+button.primary{background:var(--green);color:white;border-color:var(--green)}
+button.primary:hover{background:#085445}
+button.link,a{color:var(--green);font-weight:600;border:0;background:none;padding:0;text-underline-offset:3px}
+button.link:hover{text-decoration:underline}
+:focus-visible{outline:3px solid #39b997;outline-offset:2px}
+h1{font-size:clamp(26px,3.2vw,40px);line-height:1.18;letter-spacing:-.045em;margin:5px 0;overflow-wrap:anywhere}
+h2{font-size:19px;letter-spacing:-.45px;line-height:1.25}
+h3{font-size:16px;margin:20px 0 4px}
+p,small{color:var(--muted);font-size:14px}
+.eyebrow{text-transform:uppercase;color:var(--green);letter-spacing:.11em;font-size:11px;font-weight:750}
+.intro{margin:30px 0 20px}.intro>div:first-child{flex:1;min-width:min(100%,390px)}.intro p{max-width:740px}
+.models{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 22px}
+.models button,.choices button{display:flex;text-align:left;align-items:center;gap:12px;border-radius:14px;padding:15px;line-height:1.3;min-height:76px}
+.models button[aria-pressed=true],.compare button[aria-pressed=true]{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green);background:#e5f7f0}
+.models small,.choices small,.compare small{display:block;font-weight:400;margin-top:4px;font-size:13px}
+.icon{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:11px;color:#087460;background:#cbefdf}
+.icon svg{width:22px;height:22px}
+.saas{background:#e8e6ff;color:#5749b4}.agency{background:#ffebd6;color:#974a13}.marketplace{background:#dcedff;color:#1f609b}
+.layout{display:grid;grid-template-columns:minmax(324px,32%) minmax(0,1fr);gap:22px;align-items:start}
+.card,.hero{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;min-width:0}
+.card+.card,.hero+.card{margin-top:16px}
+.card p,.card>small{display:block;margin:9px 0}
+.inputs{padding:21px}
+.inputs label,dialog label{font-size:13px;font-weight:580;display:block}
+#form,#extra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 13px;margin-top:14px}
+#form label,#extra label{display:flex;flex-direction:column;justify-content:space-between}
+label span{display:block}
+input,textarea{width:100%;padding:9px 10px;border:1px solid #cddbd9;border-radius:8px;margin-top:5px;background:#fafcfb;min-width:0}
+input{font-size:16px;font-weight:500}
+input:focus,textarea:focus{background:white}
+input:invalid{border-color:#ce7655}
+textarea{resize:vertical}
+#paceHint{font-size:13px;color:var(--green);font-weight:550;margin:13px 0 17px}
+details{border-block-start:1px solid var(--line);padding:12px 0}
+summary{font-weight:600;font-size:14px;padding:3px 0}
+.stack{display:grid;gap:8px;margin-top:10px}
+.bar{margin:0 0 16px;gap:8px}
+#tabs,#switch{gap:3px;background:#e5ecea;padding:4px;border-radius:11px}
+#tabs button,#switch button,#refresh{background:none;padding:7px 11px;font-size:14px;border:0;border-radius:7px;color:#47616a}
+#tabs button[aria-pressed=true],#switch button[aria-pressed=true]{background:white;color:var(--ink);box-shadow:0 1px 4px #152c391c}
+#tabs button:hover,#switch button:hover{color:var(--green)}
+.fx{gap:2px}#refresh{font-size:21px;line-height:1;padding:6px}
+.hero{color:white;background:linear-gradient(112deg,#102638,#123849 75%,#11473f);padding:25px 29px;border:0}
+.hero .eyebrow{color:#a5dccc}.hero small{color:#c6dadd}
+#verdict{font-size:clamp(24px,2.6vw,34px);letter-spacing:-.85px;color:#77ecc6;margin:7px 0 21px}
+#verdict[data-gap=yes]{color:#ffc18e}
+#metrics,#points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;border-top:1px solid #ffffff30;padding-top:17px}
+#metrics strong,#points strong{display:block;font-size:clamp(17px,1.65vw,23px);letter-spacing:-.5px;overflow-wrap:anywhere}
+#metrics small{font-size:13px;color:#c6dadd}
+#graph svg,#priceGraph svg{display:block;width:100%;margin:10px 0 0}
+svg text{font-size:13px;fill:#637983}
+#graph circle:hover{stroke:#1a7260;stroke-width:3px}
+.plot p{margin-bottom:0}
+#stats .row,.stat,.projectRow{padding:11px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#stats strong{font-size:16px}
+#type,#method,footer p{font-size:13px;margin:14px 2px;line-height:1.6}
+#invalid:not(:empty),#fxInfo,#scenarioFlag{background:#fff2e5;color:#82401b;padding:12px;border-radius:10px;margin:12px 0;font-size:14px}
+#fxInfo,#scenarioFlag{background:var(--mint);color:#135343}#back{font-size:13px;margin-left:8px}
+#scenarioFlag{padding:0}#base{border-color:#a5dccc;color:var(--green)}
+.compare,.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.compare button{text-align:left;padding:16px}
+.compare b{display:block;font-size:20px;padding-top:7px}
+.compare em{font-style:normal;color:var(--green)}
+.table{overflow:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}td,th{padding:10px 7px;text-align:right;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{text-align:left}tr:nth-child(odd){background:#f4f8f6}
+.negative{color:var(--warn)}
+#risk h3{font-size:24px;color:var(--green)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px}
+.legend span:before{content:'● ';color:#167765}.legend span:nth-child(2):before{color:#bb592b}.legend span:nth-child(3):before{color:#4b60b1}.legend span:nth-child(4):before{color:#943962}
+#points{grid-template-columns:repeat(2,1fr)}
+footer{border-top:1px solid var(--line);padding:22px 0;margin-top:22px;font-size:14px}
+dialog{border:none;border-radius:18px;width:min(640px,94%);color:var(--ink);padding:26px;max-height:88dvh}
+dialog::backdrop{background:#0c243668}
+#dialogBody p{margin:12px 0}#dialogBody select{margin:8px 0}.choices button{align-items:flex-start}
+#cancel{font-size:22px;border:0;padding:3px 10px}
+#status,#tip{position:fixed;z-index:20;background:#132c3b;color:white;padding:12px 16px;border-radius:10px;max-width:min(360px,92vw);box-shadow:0 8px 20px #0f273327;white-space:normal}
+#status{bottom:22px;left:50%;transform:translateX(-50%)}
+#tip{font-size:13px;pointer-events:none;max-width:270px}
+@media(max-width:1020px){.models button{padding:11px;gap:8px}.layout{gap:14px}.card,.hero{padding:17px}#tabs button{padding:7px 8px}.models{gap:7px}.models .icon{width:29px;height:32px}.brand{font-size:18px}}
+@media(max-width:800px){.layout{display:flex;flex-direction:column}.layout>section{width:100%}.results{order:-1}.models{grid-template-columns:repeat(2,1fr)}.intro{margin:20px 0 14px}.actions{width:100%;justify-content:flex-start}.bar{gap:10px}.models button{min-height:64px}#tabs button{font-size:13px}.inputs{scroll-margin-top:10px}.card+.card,.hero+.card{margin-top:12px}header .wrap{padding:10px 0;min-height:60px}nav{gap:5px}nav button{font-size:13px;padding:8px}#metrics{gap:8px}.brand b{width:31px;height:31px}.brand{gap:6px}}
+@media(max-width:520px){.brand{font-size:16px}.intro>div:first-child{min-width:100%}.actions button{font-size:13px;padding:8px 10px}.models button{font-size:13px;padding:10px 7px}.models small{font-size:12px}.models .icon{width:25px;height:28px}.icon svg{width:18px}.choices{grid-template-columns:1fr}#tabs{width:100%;justify-content:space-around;gap:0}#tabs button{padding:8px 4px;font-size:12px}.compare button{padding:10px;font-size:13px}.compare b{font-size:16px}#metrics small{font-size:12px}#metrics strong{font-size:16px}.plot button{font-size:12px;padding:6px}h2{font-size:17px}.hero{padding:16px}#graph svg text{font-size:19px}nav button{font-size:12px;padding:7px 6px}#status{width:90%}dialog{padding:17px}#tip{display:none}}
+@media print{header,footer,.inputs,.intro .actions,.models,.bar,#tip,#status,button{display:none!important}.layout{display:block}.hero{print-color-adjust:exact;-webkit-print-color-adjust:exact}.card,.hero{break-inside:avoid}.wrap{width:100%}}
+input[aria-invalid=true]{border-color:#c25127}#edit{display:none}
+@media(max-width:800px){#edit{display:block}.actions{gap:6px}.actions button{font-size:12px;padding:8px 9px}}
 </style>
 
 </head>
 <body>
-<header><div class="wrap"><div class="brand"><b>F</b> Founder Kit <small>2.0</small></div><nav><button id="language" type="button">RU</button><a href="https://github.com/ElieW-tech/founder-kit" target="_blank" rel="noopener">GitHub ↗</a></nav></div></header>
+<header><div class="wrap row">
+<div class="brand"><b aria-hidden="true"><i></i><i></i><i></i></b>Founder Kit</div>
+<nav><button id="projects"></button><button id="language"></button><button class="primary" id="new"></button></nav>
+</div></header>
 <main class="wrap">
-<div class="intro"><div><div class="kicker" data-i="lab"></div><h1 data-i="title"></h1><p data-i="subtitle"></p></div><a class="primary" data-i="download" href="https://github.com/ElieW-tech/founder-kit/releases/download/v2.0.0/founder-kit-2.0.0.zip"></a></div>
-<div class="tabs" id="models"></div>
+<section class="intro row">
+<div><div class="eyebrow" id="kind"></div><h1 id="heading"></h1><p id="desc"></p></div>
+<div class="row actions"><button id="edit"></button><button id="save"></button><button class="primary" id="pdf"></button></div>
+</section>
+<div id="models" class="models"></div>
 <div class="layout">
-<section class="box inputs"><div class="row"><h2 data-i="inputs"></h2><button id="reset" data-i="reset"></button></div><div id="form"></div><details id="details"><summary data-i="more"></summary><div id="extra"></div></details><p id="invalid" role="alert"></p><button class="save" id="json" data-i="save"></button></section>
-<div class="right">
-<section class="hero"><div class="kicker" data-i="result"></div><h2 id="verdict" aria-live="polite"></h2><div id="metrics"></div></section>
-<section class="box plot"><div class="row"><h2 data-i="cash"></h2><small id="currency"></small></div><div id="graph"></div><p id="caption"></p></section>
-<section class="box more"><h2 data-i="notes"></h2><p data-i="method"></p><p id="type"></p></section>
-</div></div>
-<section class="box research"><div><div class="kicker">VAN WESTENDORP</div><h2 data-i="survey"></h2><p data-i="help"></p><textarea spellcheck="false" maxlength="60000" id="answers" aria-label="CSV"></textarea><div class="row"><button id="demo" data-i="demo"></button><button id="clear" data-i="clear"></button></div></div><div><p id="counts" aria-live="polite"></p><div id="priceGraph"></div><div id="points"></div><p data-i="caveat"></p></div></section>
-<footer><span data-i="privacy"></span><button id="print" data-i="print"></button></footer>
-</main><script>const presets={
+<section class="card inputs">
+<div class="row"><h2 id="inputTitle"></h2><button id="reset" class="link"></button></div>
+<p id="inputInfo"></p>
+<label id="nameLabel" for="name"></label><input id="name" maxlength="120" required>
+<div id="form"></div><p id="paceHint"></p>
+<details id="details"><summary id="extraLabel"></summary><div id="extra"></div></details>
+<details><summary id="noteLabel"></summary><textarea id="notes" maxlength="50000" rows="4"></textarea><small id="noteHelp"></small></details>
+<div class="stack"><button id="backup"></button><button id="json"></button><button id="import"></button></div>
+<input hidden type="file" id="file" accept=".json,application/json">
+</section>
+<section class="results">
+<div class="row bar"><div id="tabs"></div><div class="row fx"><div id="switch"></div><button id="refresh">↻</button></div></div>
+<div id="fxInfo" hidden><span id="rateText"></span> <a href="https://www.cbr-xml-daily.ru/" target="_blank" rel="noopener">CBR-XML-Daily</a> <button id="back" class="link"></button></div>
+<div id="invalid" role="alert"></div>
+<div id="scenarioFlag" hidden><button id="base"></button></div>
+<div id="output">
+<section id="overview">
+<div class="hero"><div class="row"><div class="eyebrow" id="result"></div><small id="currency"></small></div>
+<h2 id="verdict" aria-live="polite"></h2>
+<div id="metrics"></div></div>
+<div class="card plot"><div class="row"><h2 id="graphTitle"></h2><button id="toggle"></button></div>
+<div id="graph"></div><p id="caption"></p></div>
+<div class="card"><h2 id="summary"></h2><div id="stats"></div><p id="type"></p></div>
+</section>
+<section class="card" id="ledger" hidden></section>
+<section class="card" id="scenarios" hidden></section>
+<section class="card" id="risk" hidden></section>
+</div>
+<section id="survey" class="card" hidden>
+<div class="eyebrow">Van Westendorp · USD</div><h2 data-i="survey"></h2><p data-i="help"></p>
+<textarea spellcheck="false" rows="6" maxlength="60000" id="answers" aria-label="CSV"></textarea>
+<div class="row"><button id="demo"></button><button id="clear"></button></div>
+<p id="counts" aria-live="polite"></p><div id="priceGraph"></div><div id="points"></div><p data-i="caveat"></p>
+</section>
+<p id="method"></p>
+</section>
+</div>
+<footer>
+<div class="row"><strong>Founder Kit</strong><a id="mac" href="https://raw.githubusercontent.com/ElieW-tech/founder-kit/main/downloads/Founder-Kit-latest.dmg"></a><a id="plugin" href="https://raw.githubusercontent.com/ElieW-tech/founder-kit/main/downloads/founder-kit-2.1.0.zip"></a><a href="https://github.com/ElieW-tech/founder-kit" target="_blank" rel="noopener">GitHub ↗</a><button class="link" id="print"></button></div>
+<p id="privacy"></p>
+</footer>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="row"><h2 id="dialogTitle"></h2><button id="cancel">×</button></div><div id="dialogBody"></div></dialog>
+<div id="status" role="status" hidden></div>
+<div id="tip" role="tooltip" hidden></div>
+<script>const presets={
   "product": {
     "project": "demo-product",
     "currency": "USD",
@@ -178,39 +321,106 @@
 const sample="too_cheap,cheap,expensive,too_expensive\n12,20,35,49\n15,23,38,53\n19,28,40,55\n20,32,44,58\n23,34,47,59\n25,37,48,63\n28,39,51,64\n30,42,54,68\n34,45,58,72\n38,48,60,75";
 
 "use strict";
-// Browser subset: level monthly volumes, prepaid stock, immediate settlement.
-function economics(p) {
-  const recurring=p.model==="saas", churn=(p.churn_pct||0)/100;
-  const cac=p.cac||0, ret=(p.return_pct||0)/100;
-  const sum=rows=>rows.reduce((a,b)=>a+b.cost,0);
-  const fixed=sum(p.fixed_monthly), monthly=p.plan_per_day*p.days_per_month;
-  const netSale=p.price*(1-ret);
-  const direct=sum(p.variable)/(1-(p.defect_pct||0)/100)+ret*(p.return_cost||0);
-  const before=netSale*(1-(p.fee_pct+(p.turnover_tax_pct||0))/100)
-                 -p.price*(p.acquiring_pct||0)/100-direct;
-  const contribution=before-cac*(recurring?churn:1);
-  let inv=p.opening_inventory||0, active=p.initial_customers||0;
-  let cash=-sum(p.startup)-inv, profit=0, revenue=0;
-  const balances=[cash];
-  for(let i=0;i<12;i++){
-    active=recurring?active*(1-churn)+monthly:monthly;
-    const op=before*active-cac*monthly-fixed;
-    const result=op-Math.max(0,op)*(p.profit_tax_pct||0)/100;
-    const released=Math.min(inv,active*(p.prepaid_cost_per_unit||0));
-    inv-=released;
-    profit+=result;
-    revenue+=active*netSale;
-    cash+=result+released;
-    balances.push(cash);
-  }
-  const need=-Math.min(...balances);
-  const ratio=fixed/contribution;
-  const be=contribution>1e-10?Math.ceil(ratio-1e-10):null;
-  return {profit,revenue,contribution,need,gap:Math.max(0,need-p.budget),
-          be,balances:balances.map(x=>x+p.budget),
-          ltv:recurring&&churn?before/churn:null};
+const models=["product","saas","agency","marketplace"];
+const fields={
+ price:"price",days:"days_per_month",pace:"plan_per_day",capacity:"capacity_per_day",budget:"budget",
+ inventory:"opening_inventory",prepaid:"prepaid_cost_per_unit",fee:"fee_pct",acquiring:"acquiring_pct",
+ turnoverTax:"turnover_tax_pct",profitTax:"profit_tax_pct",returns:"return_pct",returnCost:"return_cost",
+ defect:"defect_pct",cac:"cac",churn:"churn_pct",accounts:"initial_customers"
+};
+const groups={direct:"variable",fixed:"fixed_monthly",startup:"startup"};
+const amounts=["price","direct","fixed","startup","budget","inventory","prepaid","returnCost","cac"];
+const rates=["fee","acquiring","turnoverTax","profitTax","returns","defect","churn"];
+function fromNumbers(n){
+ if(!n||!Array.isArray(n.variable)||!Array.isArray(n.fixed_monthly)||!Array.isArray(n.startup)
+   ||["ramp_per_day","cash_locked","cash_released"].some(key=>key in n))throw Error("format");
+ const p={name:n.project,currency:n.currency,model:n.model??"product",notes:""};
+ for(const [k,v] of Object.entries(fields))p[k]=v in n?n[v]:0;
+ for(const [k,v] of Object.entries(groups))p[k]=n[v].reduce((a,row)=>{
+   if(!Number.isFinite(row.cost)||row.cost<0)throw Error("cost");return a+row.cost;
+ },0);
+ return p;
 }
-
+function numbers(p){
+ const n={project:p.name,model:p.model,currency:p.currency,unit:({product:"item",agency:"project",saas:"subscriber-month",marketplace:"shipment"})[p.model]};
+ for(const [k,v] of Object.entries(fields))if(p.model==="saas"||!["accounts","churn"].includes(k))n[v]=p[k];
+ for(const [k,v] of Object.entries(groups))n[v]=[{label:k,cost:p[k]}];
+ return n;
+}
+function valid(p){
+ return p&&models.includes(p.model)&&["USD","RUB"].includes(p.currency)&&typeof p.name==="string"&&!!p.name.trim()&&p.name.length<=120&&
+ typeof p.notes==="string"&&p.notes.length<=50000&&p.price>0&&Number.isInteger(p.days)&&p.days>=1&&p.days<=31&&p.prepaid<=p.direct&&
+ [...Object.keys(fields),...Object.keys(groups)].every(k=>Number.isFinite(p[k])&&p[k]>=0&&p[k]<=(rates.includes(k)?99.99:1e12));
+}
+function importProject(data){
+ let p;
+ if(data?.version===1&&Array.isArray(data.projects)&&data.projects.length===1){
+  const source=data.projects[0];
+  p=Object.fromEntries(["name","currency","model","notes",...Object.keys(fields),...Object.keys(groups)].map(k=>[k,source[k]]));
+ }else p=fromNumbers(data);
+ if(!valid(p))throw Error("invalid");
+ return p;
+}
+function convert(p,code,rate){
+ if(code===p.currency)return {...p};
+ if(!Number.isFinite(rate)||rate<=0)throw Error("rate");
+ const q={...p,currency:code};
+ for(const k of amounts)q[k]*=code==="RUB"?rate:1/rate;
+ return q;
+}
+function variant(p,i){
+ const q={...p};
+ if(i===1)q.price*=.9;
+ if(i===2)q.pace*=.8;
+ if(i===3)q.direct*=1.15;
+ return q;
+}
+function forecast(p,delay=0){
+ const sub=p.model==="saas", churn=p.churn/100,ret=p.returns/100;
+ const sale=p.price*(1-ret), turnover=sale*p.turnoverTax/100;
+ const cost=p.direct/(1-p.defect/100)+ret*p.returnCost+p.price*p.acquiring/100+sale*p.fee/100;
+ const margin=sale-cost-turnover,contribution=margin-p.cac*(sub?churn:1);
+ let inv=p.inventory,active=p.accounts,cash=p.budget-p.startup-inv,low=cash;
+ let profit=0,revenue=0,tax=0,payback=null,over=false;
+ const balances=[cash],ledger=[];
+ for(let i=0;i<12;i++){
+   const lost=Math.min(30,Math.max(0,delay-30*i))/30,added=p.pace*p.days*(1-lost);
+   active=active*(1-churn)+added;
+   const units=sub?active:added,sales=units*sale,op=units*margin-added*p.cac-p.fixed;
+   const income=Math.max(0,op)*p.profitTax/100,net=op-income,released=Math.min(inv,units*p.prepaid),flow=net+released;
+   inv-=released; low=Math.min(low,cash-p.fixed*lost);cash+=flow;low=Math.min(low,cash);
+   profit+=net; revenue+=sales;tax+=income+turnover*units;
+   if(cash<p.budget-1e-7)payback=null;else if(payback===null)payback=i+1;
+   if(units>(sub?p.capacity:p.capacity*p.days))over=true;
+   ledger.push({units,sales,net,flow,cash});balances.push(cash);
+ }
+ const count=p.fixed/contribution;
+ return {profit,revenue,contribution,need:p.budget-low,gap:low< -1e-7?-low:0,
+  be:contribution>0?Math.ceil(count-Math.min(1e-8,count*1e-13)):null,ledger,balances,tax,over,payback,
+  ltv:sub&&churn?margin/churn:null};
+}
+function economics(n){return forecast(fromNumbers(n))}
+function simulate(p){
+ let seed=7,gaps=0;
+ const draw=()=>{seed=seed*48271%2147483647;return seed/2147483647};
+ const vary=x=>{const lo=Math.max(0,x-2);return x===0?0:lo+draw()*(Math.min(99.99,x+2)-lo)};
+ const costs=[];
+ for(let i=0;i<1000;i++){
+   const f=forecast({...p,cac:p.cac*(.7+.6*draw()),returns:vary(p.returns),defect:vary(p.defect)},14+Math.floor(draw()*15));
+   gaps+=Number(f.gap>0);costs.push(f.need);
+ }
+ costs.sort((a,b)=>a-b);
+ return {gaps,median:costs[499],p95:costs[949]};
+}
+// The daily feed can publish tomorrow's fixing early. Select the effective Moscow date.
+function parseRate(data,today){
+ const usd=data.Valute.USD, current=data.Date.slice(0,10),future=current>today;
+ const date=future?data.PreviousDate.slice(0,10):current;
+ const rate=(future?usd.Previous:usd.Value)/usd.Nominal;
+ const age=(Date.parse(today)-Date.parse(date))/86400000;
+ if(!/^\d{4}-\d\d-\d\d$/.test(date)||!(age>=0&&age<15)||!(rate>.001&&rate<100000)||usd.CharCode!=="USD"||usd.Nominal!==1)throw Error("rate");
+ return {date,rate,today};
+}
 function survey(text){
   const valid=[];
   let excluded=0;
@@ -243,93 +453,154 @@ function survey(text){
   return {n:valid.length,excluded,xs,curves:curves.map(line=>line.map(y=>100*y/valid.length)),
     intervals:{PMC:cross(0,2),OPP:cross(0,3),IPP:cross(1,2),PME:cross(1,3)}};
 }
-if(typeof module!=="undefined")module.exports={economics,survey};
+if(typeof module!=="undefined")module.exports={economics,survey,forecast,simulate,numbers,fromNumbers,importProject,parseRate,convert,variant,valid};
+
+"use strict";
+function ledgerLabels(p){
+ return [T("Mo.","Мес."),p.model==="saas"?T("Active","Клиенты"):T("Units","Объём"),T("Revenue","Выручка"),T("Profit","Прибыль"),T("Flow","Поток"),T("Balance","Остаток")];
+}
+function insights(base,i){
+ const p=variant(base,i),f=forecast(p),initial=forecast(base),m=x=>money(x,p);
+ const low=Math.min(...f.balances),month=f.balances.indexOf(low);
+ const when=month?T("at the end of month ","в конце месяца №")+month:T("at launch","на старте");
+ const after=f.revenue-f.profit-p.fixed*12-f.tax;
+ const change=[T("Original price, volume and costs.","Исходная цена, объём и расходы."),
+   T("Price per sale","Цена продажи")+" "+m(base.price)+" → "+m(p.price),
+   T("Daily volume","Объём в день")+" "+fmt(base.pace)+" → "+fmt(p.pace),
+   T("Direct cost per unit","Прямые затраты на единицу")+" "+m(base.direct)+" → "+m(p.direct)][i];
+ const strategy=f.balances[0]<0?T("Cover the opening gap of "+m(-f.balances[0])+" before your first sale. Review setup costs and supplier prepayments.","До первой продажи нужно найти ещё "+m(-f.balances[0])+". Проверьте разовые затраты и попробуйте договориться с поставщиком о меньшей предоплате."):
+ f.gap?T("Plan for "+m(f.gap)+" in extra funding "+when+". Check weekly payment dates.","Понадобится ещё "+m(f.gap)+" "+when+". Проверьте график платежей по неделям."):
+ T("Your budget covers the plan with "+m(low)+" left. Compare that reserve with a delayed launch in Risk.","После покрытия расходов остаётся резерв "+m(low)+". В разделе «Риск» проверьте, хватит ли его при задержке запуска.");
+ const rows=[
+ [T("What changes","Что изменилось"),change+(i?T(". Annual profit changes by ",". Изменение прибыли за год ")+m(f.profit-initial.profit)+".":"")],
+ [T("Will the budget last?","Хватит ли денег"),T("Budget ","Бюджет ")+m(p.budget)+T(" less setup "," минус запуск ")+m(p.startup)+T(" and inventory "," и запасы ")+m(p.inventory)+T(" leaves "," даёт на старте ")+m(f.balances[0])+T(". The lowest balance is ",". Минимальный остаток ")+m(low)+" "+when+"."],
+ [T("Annual profit","Как получена прибыль"),T("Sales after returns ","Из выручки после возвратов ")+m(f.revenue)+T(" less variable costs including acquisition "," вычитаем переменные затраты с привлечением ")+m(after)+T(", fixed expenses ",", постоянные расходы ")+m(p.fixed*12)+T(" and taxes "," и налоги ")+m(f.tax)+T(" leave ",". Остаётся ")+m(f.profit)+"."],
+ [T("Break-even point","Безубыточность"),f.be==null?T("Each sale contributes zero or less. Check your price and direct costs.","Вклад с продажи неположительный. Проверьте цену и себестоимость."):T("Monthly fixed costs ","Делим ежемесячные расходы ")+m(p.fixed)+T(" divided by contribution "," на вклад ")+m(f.contribution)+T(", rounded up, gives "," и округляем вверх. Порог · ")+fmt(f.be)+(p.model==="saas"?T(" active subscribers, allowing for replacement of cancellations."," активных подписчиков с учётом замены ушедших."):T(" sales per month."," продаж в месяц."))],
+ [T("First step","С чего начать"),strategy+(f.over?T(" Confirm capacity before committing."," Проверьте, хватит ли ресурсов на весь объём."):"")+(f.profit<=0?T(" Revisit pricing before adding more funding."," Год не приносит прибыли. Проверьте цену и затраты."):"")]
+ ];
+ for(const [k,factor,title,tip] of [
+  ["price",1.1,T("Price +10%","Цена +10%"),T("Test willingness to pay at unchanged sales volume.","Проверьте, готовы ли покупатели платить больше при прежнем объёме.")],
+  ["direct",.9,T("Direct cost −10%","Себестоимость −10%"),T("Compare suppliers at the same quality.","Сравните цены поставщиков при том же качестве.")],
+  ["fixed",.9,T("Fixed costs −10%","Постоянные расходы −10%"),T("Identify bills that can wait without slowing sales.","Найдите расходы, которые можно отложить без потери продаж.")]]){
+  const alt={...p,[k]:p[k]*factor};alt.prepaid=Math.min(alt.prepaid,alt.direct);
+  const result=forecast(alt);
+  rows.push([title+"  ·  "+m(alt[k]),tip+T(" Annual profit "," Прибыль за год ")+m(result.profit)+T(", change ",", изменение ")+m(result.profit-f.profit)+T(", shortfall ",", дефицит ")+m(result.gap)+"."]);
+ }
+ return rows;
+}
+// Encode local high-resolution pages without uploading a project or loading remote code.
+function pdfPages(images){
+ const data=[],offsets=[0],enc=new TextEncoder();let pos=0;
+ function add(v){const bytes=typeof v==="string"?enc.encode(v):v;pos+=bytes.length;data.push(bytes)}
+ function obj(id,body){offsets[id]=pos;add(id+" 0 obj\n"+body+"\nendobj\n")}
+ add("%PDF-1.4\n");
+ obj(1,"<< /Type /Catalog /Pages 2 0 R >>");
+ obj(2,"<< /Type /Pages /Count "+images.length+" /Kids ["+images.map((_,i)=>(3+i*3)+" 0 R").join(" ")+"] >>");
+ images.forEach((bytes,i)=>{
+  const n=3+3*i,s="q 595 0 0 842 0 0 cm /Im Do Q\n";
+  obj(n,"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im "+(n+2)+" 0 R >> >> /Contents "+(n+1)+" 0 R >>");
+  obj(n+1,"<< /Length "+s.length+" >>\nstream\n"+s+"endstream");
+  offsets[n+2]=pos;add((n+2)+" 0 obj\n<< /Type /XObject /Subtype /Image /Width 1785 /Height 2526 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+bytes.length+" >>\nstream\n");
+  add(bytes);add("\nendstream\nendobj\n");
+ });
+ const x=pos;add("xref\n0 "+offsets.length+"\n0000000000 65535 f \n");
+ for(const n of offsets.slice(1))add(String(n).padStart(10,"0")+" 00000 n \n");
+ add("trailer\n<< /Size "+offsets.length+" /Root 1 0 R >>\nstartxref\n"+x+"\n%%EOF\n");
+ return new Blob(data,{type:"application/pdf"});
+}
+function makeReport(base,mode,rate,original){
+ const p=variant(base,mode),f=forecast(p),sections=insights(base,mode),images=[];
+ const c=document.createElement("canvas");c.width=1785;c.height=2526;
+ const g=c.getContext("2d");g.scale(3,3);
+ const navy="#112d3b",teal="#066e5c",muted="#47616a",light="#ecf5f1";
+ let y=0;
+ function rect(x,y,w,h,color){g.fillStyle=color;g.fillRect(x,y,w,h)}
+ function line(s,x,y,size=11,color=navy,bold=false,width=505,right=false){
+  g.fillStyle=color;g.font=(bold?"bold ":"")+size+"px Arial, sans-serif";g.textAlign=right?"right":"left";g.fillText(s,x,y,width);
+ }
+ function end(){images.push(Uint8Array.from(atob(c.toDataURL("image/jpeg",.95).split(",")[1]),x=>x.charCodeAt(0)))}
+ function page(title){
+  rect(0,0,595,842,"white");rect(42,35,13,13,teal);
+  line("FOUNDER KIT   /   "+modes()[mode]+"   /   "+p.currency,64,46,10,teal,true,350);
+  line(new Date().toLocaleDateString(ru?"ru-RU":"en-US"),550,46,10,muted,false,95,true);
+  line(title,42,91,25,navy,true);
+  line(p.name.replace(/\s+/g," ").slice(0,54)+"   ·   "+modelLabel(p.model)+T("   ·   12 months","   ·   12 месяцев"),42,114,11,muted);
+  rect(42,790,510,1,light);line((rate?rate+"   /   ":"")+T("Inputs ","Ввод ")+original+T("   /   Report ","   /   Отчёт ")+p.currency,42,811,9,muted,false,465);
+  line(images.length+1,550,811,10,teal,true,28,true);y=150;
+ }
+ function block([h,body]){
+  g.font="11px Arial, sans-serif";const lines=[];let current="";
+  for(const word of body.split(/\s+/)){
+   if(current&&g.measureText(current+" "+word).width>505){lines.push(current);current=""}
+   current+=(current?" ":"")+word;
+  }
+  lines.push(current);
+  if(y+lines.length*15+22>782){end();page(T("Continued","Продолжение"))}
+  line(h,42,y,14,teal,true);y+=19;
+  for(const s of lines){line(s,42,y);y+=15}y+=14;
+ }
+ page(T("Scenario overview","Экономика сценария"));rect(42,134,510,70,navy);
+ [[T("Revenue","Выручка"),f.revenue],[T("Profit","Прибыль"),f.profit],[T("Shortfall","Дефицит"),f.gap]].forEach(([k,v],i)=>{
+  line(k,57+i*168,157,10,"#a5e1d0",true);line(fmt(v),57+i*168,186,18,"white",true,145)
+ });
+ y=235;sections.slice(0,4).forEach(block);
+ const keys=Object.keys(inputCopy).filter(k=>p.model==="saas"||!["accounts","churn"].includes(k));
+ if(y+Math.ceil(keys.length/2)*19+20>778){end();page(T("Inputs","Исходные данные"))}
+ line(T("Scenario inputs","Данные сценария"),42,y,14,teal,true);y+=19;
+ keys.forEach((k,i)=>{const x=42+(i%2)*260,row=y+Math.floor(i/2)*19;line(fieldName(k,p),x,row,10,muted,false,152);line(fmt(p[k]),x+242,row,10,navy,true,86,true)});
+ end();page(T("Cash flow","Движение денег"));
+ line(T("Cash balance including budget","Остаток с учётом бюджета"),42,149,14,teal,true);
+ const min=Math.min(0,...f.balances),max=Math.max(0,...f.balances),py=v=>274-(v-min)/Math.max(1,max-min)*102;
+ rect(44,py(0),504,.6,muted);g.strokeStyle=teal;g.lineWidth=2;g.beginPath();
+ f.balances.forEach((v,i)=>{g.lineTo(45+42*i,py(v));line(i,43+42*i,295,9,muted)});g.stroke();
+ const table=[ledgerLabels(p),...f.ledger.map((r,i)=>[i+1,...Object.values(r).map(fmt)])];
+ table.forEach((row,i)=>{
+  const yy=329+i*23;if(i%2===0)rect(42,yy-15,510,23,light);
+  row.forEach((v,j)=>line(v,[76,148,247,344,442,545][j],yy,10,j===5?teal:navy,!i||j===5,[32,66,93,91,92,97][j],true));
+ });
+ y=650;const m=f.ledger[0];
+ block([T("Month one","Сверка первого месяца"),T("Opening balance ","На старте ")+fmt(f.balances[0])+T(", profit ",", прибыль ")+fmt(m.net)+T(", prepaid inventory sold ",", ранее оплаченные запасы ")+fmt(m.flow-m.net)+T(", cash flow ",", денежный поток ")+fmt(m.flow)+T(", closing balance ",", остаток ")+fmt(m.cash)+"."]);
+ block([T("Payback and taxes","Окупаемость и налоги"),T("Cash returns to the initial budget ","Срок возврата к исходному бюджету ")+(f.payback?f.payback+T(" mo."," мес."):T("over 12 months","более года"))+T(". Annual taxes ",". Налоги за год ")+fmt(f.tax)+"."]);
+ end();page(T("Action plan","План действий"));sections.slice(4).forEach(block);
+ block([T("How to compare","Как читать сравнение"),T("Each test changes one input in your selected scenario. Do not add their effects. Confirm demand and weekly payment dates before committing.","Каждый вариант меняет один параметр выбранного сценария. Эффекты нельзя складывать. Проверьте спрос и даты платежей по неделям.")]);
+ block([T("Assumptions","Условия расчёта"),T("Payments settle immediately. Platform fees and revenue taxes apply after refunds. Processing fees apply to the full price. Profit tax applies only in profitable months. The forecast can miss cash gaps within a month.","Оплата поступает сразу. Комиссию площадки и налог с оборота считаем после возвратов. Комиссию банка считаем с полной цены. Налог на прибыль учитывается только в прибыльные месяцы. Возможны разрывы внутри месяца.")]);
+ end();return pdfPages(images);
+}
 
 "use strict";
 const $=id=>document.getElementById(id);
-let ru=navigator.language.startsWith("ru"),model="product",state={};
+let ru=navigator.language.startsWith("ru");
 const T=(a,b)=>ru?b:a;
 const texts={
- lab:["LAUNCH CALCULATOR","КАЛЬКУЛЯТОР ЗАПУСКА"],title:["Can you fund the first year?","Хватит ли денег на первый год?"],
- subtitle:["Change the assumptions. See when cash runs short.","Меняйте исходные данные и следите за остатком денег."],
- download:["Download plugin ↓","Скачать плагин ↓"],inputs:["Inputs · USD","Параметры · USD"],reset:["Reset","Сбросить"],
- result:["YEAR ONE · USD","ПЕРВЫЙ ГОД · USD"],more:["Fees, taxes and losses","Комиссии, налоги и потери"],
- save:["Save numbers.json","Сохранить numbers.json"],cash:["Cash by month","Остаток по месяцам"],
- notes:["Model assumptions","Условия расчёта"],
- method:["Synthetic starting values. All amounts in USD. Constant monthly volume, immediate settlement. Taxes use retained sales and positive monthly profit. Costs may fall due earlier within a month. No financing or automatic tax advice.","Примеры вымышлены. Суммы в долларах США. Объём стабилен, оплата сразу. Налоги считаются с выкупленной выручки и положительной месячной прибыли. Внутри месяца денег может потребоваться больше. Финансирование и особенности местного законодательства не учитываются."],
+ cash:["Cash by month","Остаток по месяцам"],
  survey:["What price feels right?","Как покупатели воспринимают цену?"],
  help:["Paste one row per buyer. Four increasing prices in USD, from too cheap to a bargain, expensive and too expensive. Separate with commas, tabs or semicolons.","Вставьте по строке на покупателя. Нужны четыре возрастающие цены в долларах — слишком дёшево, выгодно, дорого и слишком дорого. Разделитель — запятая, табуляция или точка с запятой."],
- demo:["Use example","Пример"],clear:["Clear","Очистить"],privacy:["Calculations stay in this tab. No sign-in, storage or analytics.","Расчёты выполняются в этой вкладке. Без регистрации, хранения данных и аналитики."],
- print:["Print / PDF","Печать / PDF"],caveat:["Ranges indicate ties. Perceived value does not predict sales. Test with paying customers.","Интервалы показывают неоднозначность оценки. Проверьте восприятие цены реальными покупками."],
- product:["Product","Товар"],saas:["Subscription","Подписка"],agency:["Agency","Услуги"],marketplace:["Marketplace","Маркетплейс"],
- price:["Unit price","Цена за единицу"],cost:["Direct cost per unit","Прямые расходы на единицу"],qty:["Orders per month","Заказов в месяц"],fixed:["Fixed costs per month","Постоянные в месяц"],
- budget:["Available cash","Доступно денег"],startup:["Setup, excluding stock","Запуск без запаса"],opening_inventory:["Prepaid stock total","Аванс за весь запас"],prepaid_cost_per_unit:["Prepaid part per unit","Из них на единицу"],
- cac:["CAC per acquisition","Цена привлечения"],initial_customers:["Starting subscribers","Подписчиков на старте"],churn_pct:["Monthly churn %","Уход за месяц, %"],
- fee_pct:["Platform fee %","Комиссия площадки, %"],acquiring_pct:["Payment fee %","Эквайринг, %"],turnover_tax_pct:["Turnover tax %","Налог с оборота, %"],
- profit_tax_pct:["Profit tax %","Налог с прибыли, %"],return_pct:["Refunds %","Возвраты, %"],return_cost:["Cost per refund","Затраты на возврат"],defect_pct:["Defects %","Брак, %"],
- capacity:["Monthly capacity","Мощность за месяц"]};
+ caveat:["Ranges indicate ties. Perceived value does not predict sales. Test with paying customers.","Интервалы показывают неоднозначность оценки. Проверьте восприятие цены реальными покупками."]};
 const label=k=>T(...texts[k]);
 const fmt=x=>x==null?"—":new Intl.NumberFormat(ru?"ru-RU":"en-US",{maximumFractionDigits:2}).format(x);
 const compact=x=>new Intl.NumberFormat(ru?"ru-RU":"en-US",{notation:"compact",maximumFractionDigits:1}).format(x);
-function chart(xs,lines,percent=false){
+function chart(xs,lines,percent=false,profit=false){
  const lo=Math.min(0,...lines.map(l=>Math.min(...l))),hi=Math.max(percent?100:1,...lines.map(l=>Math.max(...l)));
  const x=v=>78+594*(v-xs[0])/(xs[xs.length-1]-xs[0]||1),y=v=>22+188*(hi-v)/(hi-lo);
  const colors=["#167765","#bb592b","#4b60b1","#943962"];
- let g='<svg viewBox="0 0 700 250" role="img" aria-label="'+label(percent?"survey":"cash")+'">';
+ let g='<svg viewBox="0 0 700 250" role="img" aria-label="'+(profit?T("Monthly profit","Прибыль за месяц"):label(percent?"survey":"cash"))+'">';
  for(let i=0;i<=4;i++){
    const v=lo+(hi-lo)*i/4;
    g+='<path d="M78 '+y(v)+'H672" stroke="#dce5df"/><text x="68" y="'+(y(v)+5)+'" text-anchor="end">'+compact(v)+(percent?"%":"")+'</text>';
  }
  if(!percent)g+='<path d="M78 '+y(0)+'H672" stroke="#b24a2b" stroke-dasharray="5 4"/>';
  lines.forEach((line,i)=>{
+   if(!percent)g+='<defs><linearGradient x1="0" x2="0" y1="0" y2="1" id="fill"><stop stop-color="#21b58b" stop-opacity=".24"/><stop offset="1" stop-color="#21b58b" stop-opacity=".02"/></linearGradient></defs><polygon fill="url(#fill)" points="78,210 '+line.map((v,j)=>x(xs[j])+','+y(v)).join(" ")+' 672,210"/>';
    g+='<polyline fill="none" stroke="'+colors[i]+'" stroke-width="3.6" points="'+line.map((v,j)=>x(xs[j])+','+y(v)).join(" ")+'"/>';
    if(!percent)line.forEach((v,j)=>{
-     g+='<circle r="5" cx="'+x(xs[j])+'" cy="'+y(v)+'" fill="'+(v<0?"#b34a22":colors[0])+'"><title>'+j+' · '+fmt(v)+'</title></circle>';
+     g+='<circle r="5" cx="'+x(xs[j])+'" cy="'+y(v)+'" fill="'+(v<0?"#b34a22":colors[0])+'"><title>'+xs[j]+' · '+fmt(v)+'</title></circle>';
    });
  });
- for(let i=0;i<=6;i++){
-   const v=xs[0]+(xs[xs.length-1]-xs[0])*i/6;
+ for(let i=0;i<=(profit?5:6);i++){
+   const v=xs[0]+(xs[xs.length-1]-xs[0])*i/(profit?5:6);
    g+='<text x="'+x(v)+'" y="241" text-anchor="middle">'+compact(v)+'</text>';
  }
  return g+'</svg>';
-}
-function reset(){
- const p=presets[model];
- state={...p,cost:p.variable.reduce((a,b)=>a+b.cost,0),fixed:p.fixed_monthly[0].cost,startup:p.startup[0].cost,
- qty:p.plan_per_day*p.days_per_month,capacity:p.capacity_per_day*(model==="saas"?1:p.days_per_month)};
- $("details").open=model==="marketplace";
- draw();
-}
-function read(){
- const base=presets[model],p=JSON.parse(JSON.stringify(base));
- for(const input of document.querySelectorAll(".inputs input")){
-   const k=input.name;
-   if(["cost","fixed","startup","qty","capacity"].includes(k))continue;
-   p[k]=state[k]||0;
- }
- p.variable=[{label:"Direct costs",cost:state.cost}]; p.startup[0].cost=state.startup;p.fixed_monthly[0].cost=state.fixed;
- p.plan_per_day=state.qty/p.days_per_month;p.capacity_per_day=state.capacity/(model==="saas"?1:p.days_per_month);
- return p;
-}
-function update(){
- const p=read(),sub=model==="saas";
- const err=!!document.querySelector(".inputs input:invalid")||(p.opening_inventory>0&&(!p.prepaid_cost_per_unit||p.prepaid_cost_per_unit>state.cost));
- $("invalid").textContent=err?T("Check values and prepaid cost per unit (positive, within direct cost for prepaid stock).","Проверьте значения. При авансе на единицу нужна положительная сумма в пределах прямых затрат."):"";
- $("json").disabled=err;
- document.querySelectorAll(".hero,.plot,.more").forEach(el=>el.hidden=err);
- if(err)return;
- const b=economics(p),gap=b.gap>0.005;
- $("verdict").dataset.gap=gap?"yes":"no";
- $("verdict").textContent=gap?T("Funding gap · ","Не хватает ")+fmt(b.gap)+" USD":T("Cash buffer · ","Запас денег ")+fmt(Math.max(0,p.budget-b.need))+" USD";
- $("metrics").innerHTML=[[T("Funding needed","Нужно средств"),b.need],[T("Year profit","Прибыль за год"),b.profit],[sub?T("Break-even users","Порог подписчиков"):T("Break-even / mo","Порог за месяц"),b.be]].map(([label,v])=>'<div><small>'+label+'</small><strong>'+fmt(v)+'</strong></div>').join("");
- $("graph").innerHTML=chart(b.balances.map((_,i)=>i),[b.balances]);
- $("currency").textContent="USD";
- const min=Math.min(...b.balances);
- $("caption").textContent=T("Lowest balance · ","Минимум · ")+fmt(min)+" USD · "+T("month ","месяц ")+b.balances.indexOf(min)+T(". Month 0 includes startup expenses.",". В месяце 0 учтены затраты на запуск.");
- const peak=sub?Math.max(p.initial_customers,p.initial_customers*(1-p.churn_pct/100)**12+state.qty*(p.churn_pct?(1-(1-p.churn_pct/100)**12)/(p.churn_pct/100):12)):state.qty;
- $("type").textContent=(peak>state.capacity+1e-9?T("Plan exceeds capacity. ","План превышает мощность. "):"")+
- (b.be===null?T("No break-even at this price. ","При такой цене нет точки безубыточности. "):"")+
- (sub?"LTV · "+fmt(b.ltv)+" USD. "+T("Break-even assumes replacement of churned subscribers.","Порог предполагает замещение ушедших подписчиков."):T("Unit contribution · ","Вклад с заказа · ")+fmt(b.contribution)+" USD.");
 }
 function pricing(){
  const r=survey($("answers").value);
@@ -337,37 +608,365 @@ function pricing(){
  $("priceGraph").innerHTML=r.n?chart(r.xs,r.curves,true)+'<div class="legend">'+T(["Too cheap","Bargain","Expensive","Too expensive"],["Слишком дёшево","Выгодно","Дорого","Слишком дорого"]).map(t=>"<span>"+t+"</span>").join("")+"</div>":"";
  $("points").innerHTML=r.n?Object.entries(r.intervals).map(([k,pair])=>"<div><small>"+k+"</small><strong>"+Array.from(new Set(pair.map(fmt))).join("–")+"</strong></div>").join(""):"";
 }
-function draw(){
- document.documentElement.lang=ru?"ru":"en"; $("language").textContent=ru?"EN":"RU";
- document.querySelectorAll("[data-i]").forEach(el=>el.textContent=label(el.dataset.i));
- $("models").replaceChildren();
- for(const key of Object.keys(presets)){
-   const btn=document.createElement("button");btn.textContent=label(key);btn.setAttribute("aria-pressed",key===model);
-   btn.onclick=()=>{if(model!==key){model=key;reset();}};$("models").append(btn);
- }
- const sub=model==="saas";
- const titles=sub?{qty:T("New accounts / month","Новых в месяц"),capacity:T("Active user capacity","Лимит активных"),price:T("Price per month","Цена месяца")}:{};
- function inputs(id,keys){
-   $(id).replaceChildren();
-   for(const key of keys){
-     const lbl=document.createElement("label"),el=document.createElement("input");
-     lbl.textContent=titles[key]||label(key);el.name=key;el.type="number";el.step="any";el.required=true;el.min=key==="price"?0.01:0;el.max=key.endsWith("_pct")?99.9999:1e12;
-     el.value=state[key]??0;el.oninput=()=>{state[key]=el.valueAsNumber;update();};lbl.append(el);$(id).append(lbl);
-   }
- }
- inputs("form",["price","cost","qty","fixed","budget","startup","cac",...(sub?["initial_customers","churn_pct"]:model==="agency"?[]:["opening_inventory","prepaid_cost_per_unit"])]);
- inputs("extra",["capacity","fee_pct","acquiring_pct","turnover_tax_pct","profit_tax_pct",...(sub?[]:["return_pct","return_cost","defect_pct"])]);
- update();pricing();
+
+const examples=["Forma Studio","Orbit Cloud","Mono Studio","Forma Market"];
+const icons=["M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5M12 12v10M7 5l10 5","M20 10a8 8 0 0 0-14-4L3 9m0-5v5h5M4 14a8 8 0 0 0 14 4l3-3m0 5v-5h-5","M3 7h18v13H3z M8 7V4h8v3M3 11l9 3 9-3M12 12v4","M4 11v10h16V11M2 10l3-7h14l3 7q-2 4-5 0-2 4-5 0-2 4-5 0-3 4-5 0M9 21v-6h6v6"];
+const modelLabel=k=>T(["Product sales","Subscriptions","Client services","Marketplace sales"],["Продажа товаров","Подписка","Услуги на заказ","Маркетплейс"])[models.indexOf(k)];
+const explain=k=>T([
+ "You sell directly, like candles in your own shop. Count every item sold.",
+ "Customers pay every month for an app or club. Count new subscribers and cancellations.",
+ "Clients pay for a job, such as a photo shoot or a website. Count each paid order.",
+ "You sell through a platform such as Ozon. Include fees, returns and defects."
+],["Вы продаёте товары напрямую, например свечи в своём магазине. Считайте каждую проданную штуку.",
+ "Клиенты каждый месяц платят за приложение или клуб. Учитывайте новых подписчиков и отток.",
+ "Клиент платит за работу, например за фотосессию или сайт. Считайте каждый оплаченный заказ.",
+ "Вы продаёте товары через площадку, например Ozon. Учитывайте комиссию, возвраты и брак."])[models.indexOf(k)];
+const modes=()=>T(["Base plan","Price −10%","Volume −20%","Direct costs +15%"],["Базовый план","Цена −10%","Объём −20%","Прямые затраты +15%"]);
+const tips=()=>T(["Use your original numbers.","Cut price while volume stays fixed.","Reduce daily orders or sign-ups by 20%.","Increase direct cost per unit, keeping fixed costs unchanged."],
+ ["Вернуть исходные данные.","Снизить цену при прежнем объёме продаж.","Сократить продажи или число новых подписчиков на 20%.","Увеличить прямые расходы на единицу. Постоянные затраты останутся прежними."]);
+const $text=(id,v)=>$(id).textContent=v;
+function el(tag,text,cls){const a=document.createElement(tag);if(text!=null)a.textContent=text;if(cls)a.className=cls;return a}
+function hint(node,description){
+ node.dataset.tip=description;node.setAttribute("aria-description",description);return node;
 }
-$("reset").onclick=reset;$("print").onclick=()=>window.print();
-$("language").onclick=()=>{ru=!ru;draw();};
-$("answers").value=sample;$("answers").oninput=pricing;
-$("clear").onclick=()=>{$("answers").value="";pricing();};
-$("demo").onclick=()=>{$("answers").value=sample;pricing();};
-$("json").onclick=()=>{
- const a=document.createElement("a");const p=read();p.project="local-"+model;
- a.href=URL.createObjectURL(new Blob([JSON.stringify(p,null,2)],{type:"application/json"}));
- a.download="numbers.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+function button(text,help,action,selected){
+ const b=hint(el("button",text),help);b.type="button";b.onclick=action;
+ if(selected!=null)b.setAttribute("aria-pressed",selected);
+ return b;
+}
+function bind(id,en,rus,helpEn,helpRu,fn){
+ const b=$(id);b.textContent=T(en,rus);hint(b,T(helpEn,helpRu));b.onclick=fn;
+}
+let tipTimer,noticeTimer;
+function hideTip(){clearTimeout(tipTimer);$("tip").hidden=true}
+function showTip(event){
+ const target=event.target.closest("[data-tip]");
+ hideTip();if(!target)return;
+ tipTimer=setTimeout(()=>{
+   if(!target.isConnected)return;
+   const tip=$("tip"),rect=target.getBoundingClientRect();
+   const parent=target.closest("dialog")||document.body;
+   if(tip.parentElement!==parent)parent.append(tip);
+   tip.textContent=target.dataset.tip;tip.hidden=false;
+   tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,rect.left))+"px";
+   tip.style.top=(rect.bottom+tip.offsetHeight+12>innerHeight?Math.max(4,rect.top-tip.offsetHeight-7):rect.bottom+7)+"px";
+ },420);
+}
+for(const e of ["pointerover","focusin"])document.addEventListener(e,showTip);
+for(const e of ["pointerout","focusout","pointerdown","scroll","keydown"])document.addEventListener(e,hideTip,true);
+function notify(message){
+ clearTimeout(noticeTimer);$("status").hidden=false;$text("status",message);
+ noticeTimer=setTimeout(()=>$("status").hidden=true,5500);
+}
+const storeKey="founder.web.projects.v1";
+function readStore(){return JSON.parse(localStorage.getItem(storeKey)||"[]")}
+function writeStore(list){localStorage.setItem(storeKey,JSON.stringify(list))}
+function demoProject(i){return {...fromNumbers(presets[models[i]]),name:examples[i]}}
+let project=demoProject(0),selected=null,mode=0,tab=0,profitChart=false,simulation=null,quote=null,showCode="USD";
+let pending=false,fxError=false,request=0,baseline=JSON.stringify(project);
+try{const lang=localStorage.getItem("founder.lang");if(lang)ru=lang==="ru"}catch{}
+function display(){return convert(project,showCode,quote?.rate)}
+function original(){request++;pending=fxError=false;quote=null;showCode=project.currency}
+function loadProject(p,id=null,unsaved=false){
+ project={...p};selected=id;baseline=unsaved?"":JSON.stringify(project);
+ mode=tab=0;profitChart=false;simulation=null;original();
+ $("details").open=p.model==="marketplace";closeDialog();draw();
+}
+function safeChange(){return baseline===JSON.stringify(project)||confirm(T("Discard unsaved changes to this project?","Закрыть проект без сохранения изменений?"))}
+function openDialog(title){
+ hideTip();$text("dialogTitle",title);const d=$("dialogBody");d.replaceChildren();
+ if(!$("modal").open)$("modal").showModal();return d;
+}
+function closeDialog(){hideTip();$("modal").close()}
+$("modal").onclose=()=>{hideTip();document.body.append($("tip"))};
+function modelButton(i,creating,action){
+ const m=models[i],b=button("",(creating?T("Start a new project. ","Создать свой проект. "):T("Explore a sample. ","Открыть пример. "))+explain(m),action,creating?null:!selected&&project.model===m&&project.name===examples[i]);
+ const icon=el("span",null,"icon "+m),caption=el("span",modelLabel(m));
+ icon.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="'+icons[i]+'"/></svg>';
+ caption.append(el("small",creating?explain(m):examples[i]));b.append(icon,caption);return b;
+}
+function focusForm(){document.querySelector(".inputs").scrollIntoView({block:"start"});$("name").focus({preventScroll:true});$("name").select()}
+function newProject(){
+ const d=openDialog(T("How will you earn money?","Как вы будете зарабатывать?"));
+ const select=el("select");for(const code of ["RUB","USD"])select.append(new Option(code,code));select.value=ru?"RUB":"USD";
+ const l=el("label",T("Input currency  ","Валюта для ввода данных  "));l.append(select);
+ const choices=el("div",null,"choices");
+ models.forEach((model,i)=>choices.append(modelButton(i,true,()=>{
+  if(!safeChange())return;
+  const p={model,name:"",currency:select.value,notes:""};
+  for(const k of [...Object.keys(fields),...Object.keys(groups)])p[k]=0;
+  p.days=model==="saas"?30:20;
+  loadProject(p);focusForm();
+ })));
+ d.append(l,choices,el("p",T("Enter your own prices, sales and costs. You can switch display currencies later.","Введите свои цены, объём и затраты. Валюту просмотра можно сменить позже.")));
+}
+function storeError(){notify(T("Browser storage unavailable. Export a project file instead.","Хранилище браузера недоступно. Скачайте проект в файл."))}
+function save(){
+ if(!valid(project))return focusForm();
+ try{
+  const list=readStore(),id=selected||Date.now()+"-"+Math.random();
+  const entry={id,project:{...project}};
+  writeStore([entry,...list.filter(e=>e.id!==id)]);selected=id;baseline=JSON.stringify(project);draw();
+  notify(T("Saved in this browser. Download JSON to keep a backup.","Сохранено в этом браузере. Для резервной копии скачайте JSON."));
+ }catch{storeError()}
+}
+function library(){
+ const d=openDialog(T("My projects","Мои проекты"));
+ d.append(el("p",T("Saved on this browser only. Export JSON before clearing browser data.","Только в этом браузере. Перед очисткой данных скачайте проекты в JSON.")));
+ const bar=el("div",null,"row");
+ const dup=button(T("Make a copy","Создать копию"),T("Work with a copy, keeping the original.","Открыть копию и сохранить оригинал."),()=>{
+   loadProject({...project,name:project.name.slice(0,105)+T(" · copy"," · копия")},null,true);focusForm();
+ });dup.disabled=!valid(project);
+ bar.append(button(T("Import JSON","Загрузить JSON"),T("Load a Mac project or numbers.json","Открыть проект Mac или numbers.json"),pickFile),dup);d.append(bar);
+ try{
+  const list=readStore();
+  if(!list.length)d.append(el("p",T("Choose Save to keep your first project here.","Нажмите «Сохранить», чтобы здесь появился ваш первый проект.")));
+  for(const entry of list){
+   const p=entry.project;if(!valid(p))continue;
+   const row=el("div",null,"row projectRow"),name=el("div",p.name);
+   name.append(el("small"," · "+modelLabel(p.model)+" · "+p.currency));
+   row.append(name,button(T("Open","Открыть"),explain(p.model),()=>{if(safeChange())loadProject(p,entry.id)}),
+    button(T("Delete","Удалить"),T("Remove from this browser","Удалить из браузера"),()=>{
+     if(!confirm(T("Delete this saved project? ","Удалить сохранённый проект? ")+p.name))return;
+     try{writeStore(readStore().filter(e=>e.id!==entry.id));if(selected===entry.id){selected=null;baseline="";draw()}library()}catch{closeDialog();storeError()}
+    }));d.append(row);
+  }
+ }catch{d.append(el("p",T("Browser storage unavailable.","Хранилище браузера недоступно.")))}
+}
+function download(blob,name){
+ const a=el("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
+function exportJSON(mac){
+ if(!valid(project))return;
+ const data=mac?{version:1,projects:[project]}:numbers(project);
+ download(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),mac?"Founder-Kit.json":"numbers.json");
+}
+function pickFile(){$("file").value="";$("file").click()}
+$("file").onchange=async()=>{
+ const file=$("file").files[0];if(!file)return;
+ try{
+  if(file.size>2000000)throw Error();
+  const p=importProject(JSON.parse(await file.text()));
+  if(safeChange()){loadProject(p,null,true);notify(T("Imported. Save to keep a local copy.","Проект открыт. Нажмите «Сохранить», чтобы оставить копию в браузере."))}
+ }catch{closeDialog();notify(T("Choose one Founder Kit project or a flat monthly numbers.json in RUB or USD. Check all values.","Нужен один проект Founder Kit или numbers.json с постоянным планом в RUB или USD. Проверьте данные."))}
 };
-reset();
+function today(){return new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Moscow"}).format(new Date())}
+async function exchange(code){
+ const id=++request;
+ pending=true;fxError=false;update();
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),12000);
+ try{
+  const res=await fetch("https://www.cbr-xml-daily.ru/daily_json.js",{credentials:"omit",referrerPolicy:"no-referrer",cache:"no-store",signal:ctrl.signal});
+  if(!res.ok)throw Error();
+  const q=parseRate(await res.json(),today());
+  if(id===request){quote=q;showCode=code;simulation=null}
+ }catch{if(id===request){fxError=true;quote=null;showCode=project.currency;simulation=null}}
+ finally{clearTimeout(timer);if(id===request){pending=false;update()}}
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&quote&&quote.today!==today()&&!pending)exchange(showCode)});
+function rateLabel(){
+ return quote?T("Bank of Russia via CBR-XML-Daily","ЦБ РФ через CBR-XML-Daily")+" · 1 USD = "+quote.rate.toFixed(4).replace(".",ru?",":".")+" RUB · "+quote.date:"";
+}
+function fxPanel(){
+ $("switch").replaceChildren(...["USD","RUB"].map(c=>{
+  const b=button(c,c===project.currency?T("Show original amounts offline.","Показать исходные суммы без сети."):T("Fetch the exchange rate and display amounts in ","Запросить курс ЦБ через CBR-XML-Daily и показать суммы в ")+c,()=>{if(c===project.currency){original();simulation=null;update()}else exchange(c)},showCode===c);
+  b.disabled=pending;return b;
+ }));
+ $("refresh").disabled=pending;
+ $("fxInfo").hidden=!pending&&!quote&&!fxError;
+ $text("rateText",pending?T("Checking rate…","Проверяю курс…"):fxError?T("Rate unavailable. Showing the original currency.","Курс недоступен. Суммы показаны в валюте проекта."):rateLabel()+T(" · Inputs in "," · Ввод в ")+project.currency);
+ $("fxInfo").querySelector("a").hidden=!!quote&&!fxError;
+}
+
+
+const inputCopy={
+ price:["Price per item","Цена за штуку","Full price before fees or refunds.","Полная цена до комиссий и возвратов."],
+ direct:["Direct cost per sale","Себестоимость","Materials, labor or monthly cost per subscriber.","Материалы, работа или расходы за месяц на одного подписчика."],
+ days:["Selling days / month","Дней продаж в месяц","Whole days, from 1 to 31.","Целое число дней от 1 до 31."],
+ pace:["Sales per day","Продаж в день","For 6 orders in 20 days, enter 0.3.","Для 6 заказов за 20 дней введите 0,3."],
+ capacity:["Daily capacity","Лимит в день","How many orders you can fulfil. The plan is not capped.","Сколько заказов можете выполнить. Прогноз не ограничивает продажи."],
+ budget:["Starting budget","Бюджет на старте","Available cash before setup and inventory.","Все деньги до оплаты запуска и закупки запасов."],
+ fixed:["Monthly fixed costs","Постоянные в месяц","Rent, salaries and other bills even without sales.","Аренда, оклады и другие расходы даже без продаж."],
+ startup:["One-time setup","Разовый запуск","Equipment and setup, excluding stock.","Оборудование и прочие разовые расходы без запасов."],
+ inventory:["Prepaid stock","Запасы на старте","Total paid for inventory before launch.","Общая сумма, уплаченная за запас до запуска."],
+ prepaid:["Prepaid per item","Аванс за единицу","Part of the direct cost already paid from stock.","Часть себестоимости одной штуки, уже оплаченная из запаса."],
+ cac:["Cost per new customer","Привлечение клиента","Ad spend divided by new customers. For one-off purchases this applies per sale.","Рекламный бюджет, делённый на новых клиентов. Для разовых заказов учитывается на каждую продажу."],
+ accounts:["Initial subscribers","Уже подписаны","Paying customers at the start.","Платящие клиенты до первого месяца."],
+ churn:["Monthly churn, %","Уход за месяц, %","Enter 5 when 5 of 100 leave monthly.","Если из 100 каждый месяц уходят 5, укажите 5."],
+ fee:["Platform fee, %","Комиссия, %","Share of sales after refunds.","Доля площадки с продаж после возвратов."],
+ acquiring:["Payment fee, %","Комиссия банка, %","Processing fee on the full price.","Доля банка от полной цены покупки."],
+ turnoverTax:["Revenue tax, %","Налог с оборота, %","Rate on revenue after returns.","Ставка с выручки после возвратов."],
+ profitTax:["Profit tax, %","Налог с прибыли, %","Applied to positive monthly profits.","Учитывается только в прибыльные месяцы."],
+ returns:["Returns, %","Возвраты, %","How many purchases per 100 are returned?","Сколько покупок из 100 вернут?"],
+ returnCost:["Cost of one return","Цена возврата","Return shipping and processing, excluding the refund itself.","Обратная доставка и обработка без самой суммы возврата."],
+ defect:["Defects, %","Брак, %","Items out of 100 that cannot be sold.","Сколько изделий из 100 нельзя продать."]
+};
+function fieldName(k,p){
+ if(p.model==="saas"){
+  const a={price:T("Monthly price","Цена подписки"),pace:T("New users per day","Новых в день"),capacity:T("Active user limit","Лимит подписчиков"),direct:T("Cost per user","На подписчика")};
+  if(a[k])return a[k];
+ }
+ if(p.model==="agency"&&k==="price")return T("Price per job","Цена заказа");
+ if(p.model==="agency"&&k==="pace")return T("Jobs per day","Заказов в день");
+ return T(...inputCopy[k]);
+}
+function fieldHelp(k){
+ if(project.model==="saas"&&k==="capacity")return T("Maximum simultaneous active subscribers.","Сколько активных подписчиков можете обслужить одновременно.");
+ return T(...inputCopy[k].slice(2));
+}
+function form(){
+ $("name").value=project.name;$("notes").value=project.notes;
+ $("name").oninput=()=>{project.name=$("name").value;update()};
+ $("notes").oninput=()=>{project.notes=$("notes").value;update()};
+ const main=["price","direct","days","pace","fixed","budget","startup","cac"];
+ if(project.model==="saas")main.push("accounts","churn");
+ if(["product","marketplace"].includes(project.model))main.push("inventory","prepaid");
+ for(const [id,keys] of [["form",main],["extra",Object.keys(inputCopy).filter(k=>!main.includes(k)&&(project.model==="saas"||!["accounts","churn"].includes(k)))]]){
+  $(id).replaceChildren();
+  for(const k of keys){
+    const l=hint(el("label"),fieldHelp(k)),input=el("input");
+    input.type="text";input.inputMode="decimal";input.autocomplete="off";input.name=k;
+    input.value=Number.isFinite(project[k])?String(project[k]).replace(".",ru?",":"."):"";
+    input.oninput=()=>{
+      const raw=input.value.replace(/\s/g,"").replace(",",".");
+      project[k]=/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(raw)?Number(raw):NaN;
+      simulation=null;update();
+    };
+    input.onfocus=()=>input.select();
+    input.setAttribute("aria-description",fieldHelp(k));
+    l.append(el("span",fieldName(k,project)),input);$(id).append(l);
+  }
+ }
+}
+function nav(){
+ const names=T(["Overview","Cash flow","Scenarios","Risk","Pricing"],["Обзор","Финансы","Сценарии","Риск","Опрос"]);
+ const help=T(["Review profit, cash needs and payback.","Track profit and cash month by month.","Compare changes in demand, price or cost.","Check 1,000 possible launches.","Estimate perceived prices from your survey."],
+ ["Прибыль, нужный бюджет и срок окупаемости.","Продажи, прибыль и остаток денег по месяцам.","Сравните изменения спроса, цены или затрат.","Проверьте, как часто не хватит денег в 1 000 вариантов запуска.","Узнайте, какую цену покупатели считают приемлемой."]);
+ $("tabs").replaceChildren(...names.map((name,i)=>button(name,help[i],()=>{tab=i;nav();update()},tab===i)));
+}
+function draw(){
+ document.documentElement.lang=ru?"ru":"en";document.title=T("Founder Kit · Launch calculator","Founder Kit · Расчёт запуска");
+ document.querySelectorAll("[data-i]").forEach(a=>a.textContent=label(a.dataset.i));
+ bind("language","RU","EN","Switch to Russian","Перейти на английский",()=>{
+  ru=!ru;try{localStorage.setItem("founder.lang",ru?"ru":"en")}catch{}draw()
+ });
+ bind("projects","Projects","Проекты","Open, duplicate, import or delete a project.","Открыть, скопировать, загрузить или удалить проект.",library);
+ bind("new","+ New project","+ Проект","Choose a business model and currency. Start with your own inputs.","Выберите тип бизнеса и валюту. Начните со своих данных.",newProject);
+ bind("save","Save","Сохранить","Keep the inputs and private notes in this browser.","Сохранить исходные данные и заметки только в этом браузере.",save);
+ bind("edit","Edit inputs","Ввод данных","Go to prices and expenses.","Перейти к ценам и расходам.",focusForm);
+ bind("pdf","Download PDF ↓","Скачать PDF ↓","Save forecast, cash flow and recommendations without notes. Risk uses the base plan.","Прогноз, движение денег и рекомендации без заметок. В разделе риска используется базовый план.",()=>{
+  if(quote&&quote.today!==today()){exchange(showCode);notify(T("Rate refreshing. Download again after it updates.","Обновляю курс. Скачайте отчёт после обновления."));return}
+  try{download(makeReport(display(),tab===3?0:mode,rateLabel(),project.currency),"Founder-Kit-"+showCode+".pdf")}
+  catch(e){notify(T("Could not generate PDF. Try Print.","Не удалось создать PDF. Воспользуйтесь печатью."));console.error(e)}
+ });
+ bind("reset","Reset","Сбросить","Restore the demo for this model.","Вернуть пример для этой модели.",()=>{if(safeChange())loadProject(demoProject(models.indexOf(project.model)))});
+ bind("backup","Project JSON · Mac + web","Проект JSON · Mac и веб","Download inputs and private notes. Use this for transfer to another device.","Скачать исходные данные с личными заметками для другого устройства.",()=>exportJSON(true));
+ bind("json","Save numbers.json","Скачать numbers.json","Inputs for the Founder skill. Excludes notes.","Для навыка Founder. Личные заметки исключены.",()=>exportJSON(false));
+ bind("import","Import JSON","Импорт JSON","Load a Mac project or a numbers.json file.","Открыть проект Mac или файл numbers.json.",pickFile);
+ bind("demo","Use example","Пример","Fill with fictional survey responses.","Подставить вымышленные ответы.",()=>{$("answers").value=sample;pricing()});
+ bind("clear","Clear","Очистить","Remove all survey rows.","Удалить все строки опроса.",()=>{$("answers").value="";pricing()});
+ bind("print","Print view","Печать","Print the current results, excluding private notes.","Напечатать открытый раздел без личных заметок.",()=>window.print());
+ bind("cancel","×","×","Close without switching projects.","Закрыть, не меняя проект.",closeDialog);
+ bind("refresh","↻","↻","Fetch the Bank of Russia rate via CBR-XML-Daily.","Обновить курс ЦБ через CBR-XML-Daily.",()=>exchange(showCode));
+ $("refresh").setAttribute("aria-label",T("Refresh rate","Обновить курс"));
+ bind("back","Original currency","Вернуть валюту проекта","Cancel conversion and show original amounts.","Вернуть исходные суммы без сети.",()=>{original();simulation=null;update()});
+ $("models").replaceChildren(...models.map((m,i)=>modelButton(i,false,()=>{if(safeChange())loadProject(demoProject(i))})));
+ $text("inputTitle",T("Inputs","Данные")+" · "+project.currency);
+ $text("inputInfo",T("Edit the original amounts. Tap a field for help.","Вводите суммы в валюте проекта. Нажмите на поле для подсказки."));
+ $text("nameLabel",T("Project name","Название проекта"));
+ $text("extraLabel",T("Capacity, fees, taxes and returns","Лимит, комиссии, налоги и возвраты"));
+ $text("noteLabel",T("Private notes","Личные заметки"));
+ $text("noteHelp",T("Included only in saved projects and project JSON.","Только для сохранённых проектов и JSON проекта."));
+ $("notes").setAttribute("aria-label",$("noteLabel").textContent);
+ $text("mac",T("Mac app ↓","Для Mac ↓"));$text("plugin",T("Skill 2.1 ↓","Навык 2.1 ↓"));
+ $text("privacy",T("Calculations run on your device. Save stores projects in this browser. Currency conversion contacts CBR-XML-Daily without sending project data.","Расчёты выполняются на устройстве. Кнопка «Сохранить» записывает проект в этот браузер. Для пересчёта валют запрашивается курс через CBR-XML-Daily без передачи данных проекта."));
+ $text("method",T("Sales are settled immediately. The forecast checks opening and month-end balances. Check payment dates separately. Taxes use the rates you enter.","Оплата поступает сразу. Прогноз учитывает старт и конец каждого месяца. Проверьте даты платежей внутри месяца отдельно. Налоги рассчитываются по введённым ставкам."));
+ form();nav();update();pricing();
+}
+
+
+function stat(where,key,value){
+ const row=el("div",null,"row stat");row.append(el("span",key),el("strong",value));where.append(row);
+}
+const money=(x,p)=>fmt(x)+" "+(p.currency==="USD"?"$":"₽");
+function update(){
+ $text("heading",project.name.trim()||T("Your first project","Ваш первый проект"));
+ $text("kind",modelLabel(project.model)+"  /  "+(selected?T("My project","Мой проект"):baseline===JSON.stringify(project)&&examples.includes(project.name)?T("Example","Пример"):T("Draft","Черновик")));
+ $text("desc",explain(project.model));
+ document.querySelectorAll("#models button").forEach((b,i)=>b.setAttribute("aria-pressed",!selected&&project.model===models[i]&&project.name===examples[i]));
+ const ok=valid(project);
+ for(const a of document.querySelectorAll(".inputs input[name]")){
+  const k=a.name,v=project[k],bad=!Number.isFinite(v)||v<0||v>(rates.includes(k)?99.99:1e12)||k==="days"&&(!Number.isInteger(v)||v<1||v>31)||k==="price"&&v===0||k==="prepaid"&&v>project.direct;
+  a.setAttribute("aria-invalid",bad);
+ }
+ $("json").disabled=$("backup").disabled=$("save").disabled=!ok;
+ $("pdf").disabled=!ok||pending||tab===4;
+ $text("paceHint",Number.isFinite(project.days*project.pace)?(project.model==="saas"?T("New subscribers / month","Новых подписчиков в месяц"):T("Sales per month","Продаж в месяц"))+" · "+fmt(project.days*project.pace):"");
+ if(tab!==4)fxPanel();
+ document.querySelector(".fx").hidden=tab===4;if(tab===4)$("fxInfo").hidden=true;
+ const issue=!project.name.trim()||!(project.price>0)?T("Enter a project name and a price above zero.","Укажите название проекта и цену выше нуля."):
+ project.prepaid>project.direct?T("Prepaid cost per unit exceeds direct cost.","Аванс на единицу превышает себестоимость."):
+ T("Check highlighted inputs, including fees. Use 1–31 whole days and percentages up to 99.99.","Проверьте выделенные поля, включая комиссии. Укажите 1–31 целых дней и ставки до 99,99%.");
+ $text("invalid",ok||tab===4?"":issue);
+ $("output").hidden=!ok||tab===4;$("survey").hidden=tab!==4;
+ $("scenarioFlag").hidden=!ok||mode===0||tab>1;
+ if(!ok||tab===4)return;
+ ["overview","ledger","scenarios","risk"].forEach((id,i)=>$(id).hidden=i!==tab);
+ const base=display(),p=variant(base,mode),b=forecast(p),cash=x=>money(x,p);
+ bind("base",modes()[mode]+" · Reset ×",modes()[mode]+" · К базе ×","Return to your original assumptions.","Вернуться к исходным цифрам.",()=>{mode=0;update()});
+ if(tab===1){
+  const d=$("ledger");d.replaceChildren(el("h2",T("Cash flow","Движение денег")+" · "+p.currency));
+  stat(d,T("Starting budget","Бюджет"),cash(p.budget));stat(d,T("Setup and inventory","Запуск и запасы"),cash(-p.startup-p.inventory));stat(d,T("Opening balance","Остаток на старте"),cash(b.balances[0]));
+  const box=el("div",null,"table"),table=el("table"),head=el("tr");
+  for(const title of ledgerLabels(p))head.append(el("th",title));
+  table.append(head);
+  b.ledger.forEach((r,i)=>{const row=el("tr");for(const v of [i+1,...Object.values(r)])row.append(el("td",fmt(v),v<0?"negative":""));table.append(row)});
+  box.append(table);d.append(box,el("p",T("Balance includes your starting budget. Prepaid items release cash as they sell, so cash flow and profit may differ.","Остаток включает бюджет. При продаже оплаченных заранее товаров денежный поток выше прибыли на сумму использованного аванса.")));return;
+ }
+ if(tab===2){
+  const d=$("scenarios"),box=el("div",null,"compare");
+  d.replaceChildren(el("h2",T("What if the plan changes?","Что изменится за год?")),el("p",T("Compare annual profits. Select a scenario to use it in Overview, Cash flow and PDF. Your original inputs stay unchanged.","Сравните прибыль за год. Выбранный сценарий действует в обзоре, финансах и PDF. Исходные данные сохранятся.")),box);
+  modes().forEach((name,i)=>{
+   const f=forecast(variant(base,i)),btn=button(name,tips()[i],()=>{mode=i;update();$("scenarios").querySelector('[aria-pressed=true]').focus({preventScroll:true})},i===mode);
+   btn.append(el("b",cash(f.profit)),el("small",T("Shortfall ","Дефицит ")+cash(f.gap)));box.append(btn);
+  });
+  stat(d,T("Profit vs. base plan","Изменение прибыли к базе"),cash(b.profit-forecast(base).profit));
+  for(const [title,body] of insights(base,mode))d.append(el("h3",title),el("p",body));return;
+ }
+ if(tab===3){
+  const d=$("risk"),run=button(T("Run simulation","Запустить моделирование"),T("Try 1,000 variations of the original plan.","Проверить 1 000 вариантов исходного плана."),()=>{simulation=simulate(base);update()});
+  run.className="primary";
+  d.replaceChildren(el("h2",T("Could cash run out?","Хватит ли денег при задержке старта?")),el("p",T("Test the base plan against 1,000 variations of a launch.","Проверим базовый план в 1 000 вариантах запуска.")),run);
+  if(simulation){
+   const s=simulation;
+   d.append(el("h3",fmt(s.gaps/10)+"%"),el("p",fmt(s.gaps)+T(" of 1,000 runs had a shortfall."," из 1 000 вариантов с дефицитом.")));
+   stat(d,T("Median cash needed","Медианный бюджет"),cash(s.median));stat(d,T("Budget for 95% of runs","Бюджет для 95% вариантов"),cash(s.p95));
+  }
+  d.append(el("h3",T("Assumptions","Условия моделирования")),el("p",T("Launch delays of 14–28 days, acquisition cost ±30%, returns and defects ±2 percentage points. Zero rates stay zero. Repeated runs use the same draws. Results are conditional on these assumptions.","Задержка запуска 14–28 дней, привлечение клиентов ±30%, возвраты и брак ±2 процентных пункта. Нулевые ставки не меняются. Набор вариантов повторяется. Доля дефицита относится только к этим условиям.")));return;
+ }
+ $text("result",T("Year one","Первый год")+" / "+modes()[mode]);$text("currency",p.currency);
+ $("verdict").dataset.gap=b.gap?"yes":"no";
+ $text("verdict",b.gap?T("Funding gap · ","Не хватает ")+cash(b.gap):T("Cash buffer · ","Запас денег ")+cash(Math.max(0,p.budget-b.need)));
+ $("metrics").replaceChildren();
+ for(const [l,v,h] of [[T("Revenue","Выручка"),b.revenue,T("Sales after refunds.","Продажи без возвратов.")],[T("Annual profit","Прибыль за год"),b.profit,T("After costs and taxes, before one-time setup.","После расходов и налогов, без разовых вложений.")],[T("Cash needed","Нужно на год"),b.need,T("Minimum starting budget for this plan.","Минимальный бюджет для запуска и первого года.")]]){
+  const a=hint(el("div"),h);a.append(el("small",l),el("strong",fmt(v)));$("metrics").append(a);
+ }
+ const vs=profitChart?b.ledger.map(m=>m.net):b.balances;
+ $text("graphTitle",profitChart?T("Monthly profit","Прибыль по месяцам"):label("cash"));
+ bind("toggle",profitChart?"Balance ⇄":"Profit ⇄",profitChart?"Остаток ⇄":"Прибыль ⇄","Switch between profit and cash balance.","Переключить график прибыли и остатка денег.",()=>{profitChart=!profitChart;update()});
+ $("graph").innerHTML=chart(vs.map((_,i)=>i+Number(profitChart)),[vs],false,profitChart);
+ const min=Math.min(...vs),i=vs.indexOf(min)+Number(profitChart);
+ $text("caption",T("Lowest point · ","Минимум · ")+cash(min)+" · "+(i?T("Month ","Месяц ")+i:T("Before sales","До первой продажи"))+"   /   "+T("Month 12 · ","Месяц 12 · ")+cash(vs.at(-1)));
+ $text("summary",T("How the numbers work","Что означают цифры"));
+ const d=$("stats");d.replaceChildren();
+ stat(d,T("Contribution per unit","Вклад с единицы"),cash(b.contribution));
+ stat(d,p.model==="saas"?T("Subscribers to break even","Подписчиков для безубыточности"):T("Monthly sales to break even","Продаж в месяц для безубыточности"),b.be===null?T("Not attainable","Недостижимо"):fmt(b.be));
+ stat(d,T("Payback","Окупаемость"),b.payback?b.payback+T(" mo."," мес."):T("Over 12 months","> 12 мес."));
+ stat(d,T("Annual taxes","Налоги за год"),cash(b.tax));
+ if(b.ltv!==null)stat(d,T("Lifetime contribution before acquisition","Вклад за весь срок до затрат на привлечение"),cash(b.ltv));
+ $text("type",(b.over?T("Your plan exceeds capacity. ","План превышает указанный лимит. "):"")+insights(base,mode)[4][1]);
+}
+$("answers").value=sample;$("answers").oninput=pricing;
+draw();
 </script></body></html>

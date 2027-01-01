@@ -6,7 +6,7 @@ from mcp.server.fastmcp import FastMCP
 
 from finance import analyse, sensitivity, simulate
 from van_westendorp import prices, estimate
-from validation import SCHEMA
+from validation import SCHEMA, normalize
 from panel import deal
 from compile import PARTS, compile_plan
 
@@ -25,7 +25,8 @@ def numbers_schema() -> dict:
 
 @server.tool()
 def economics(numbers: dict) -> dict:
-    """Compute 12 monthly balances and rank break-even levers. Use numbers_schema first."""
+    """Compute 12 monthly balances and rank break-even levers. Accept numbers_schema inputs or one exported v1 project."""
+    numbers = normalize(numbers)
     return plain({"base": analyse(numbers), "sensitivity": sensitivity(numbers)})
 
 
@@ -33,7 +34,7 @@ def economics(numbers: dict) -> dict:
 def stress_test(numbers: dict, runs: int = 1000, seed: int = 7,
                 delay_min: int = 14, delay_max: int = 28) -> dict:
     """Estimate a conditional cash shortfall share. Delays are in calendar days."""
-    return plain(simulate(numbers, runs, seed, delay=(delay_min, delay_max)))
+    return plain(simulate(normalize(numbers), runs, seed, delay=(delay_min, delay_max)))
 
 
 @server.tool()
@@ -55,6 +56,7 @@ def business_plan(project: dict, sections: dict[str, str], numbers: dict) -> str
     """Compile supplied sections in a disposable directory. No persistent file access."""
     if set(sections)-set(PARTS):
         raise ValueError("Allowed sections: "+", ".join(PARTS))
+    numbers = normalize(numbers)
     with TemporaryDirectory() as folder:
         d=Path(folder)
         for key, data in (("project",project),("numbers",numbers)):
